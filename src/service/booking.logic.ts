@@ -5,12 +5,11 @@ import { FinalBook } from "../repository/create.booking.js";
 import { prisma } from "../prisma/Client.js";
 
 export async function PendingBookinglogic(inputdata:Prisma.bookingCreateInput){
-   const idpkey:string =Genarateuuid()
    const bookresult=await CreatBooking(inputdata)
-   return {bookresult,idpkey}
+   return {bookresult}
 }
 
-export async function FinalBooking(bookingid: number, uuid: string) {
+export async function FinalBooking(bookingid: number) {
    try {
       return await prisma.$transaction(async (tx) => {
          const idpkey = await Getuuid(bookingid, tx); 
@@ -18,7 +17,7 @@ export async function FinalBooking(bookingid: number, uuid: string) {
          if (idpkey) {
             return "Room Already Booked";
          }
-
+         const uuid:string =Genarateuuid()
          return await FinalBook(bookingid, uuid, tx);
       });
       

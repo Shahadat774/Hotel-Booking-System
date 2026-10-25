@@ -1,4 +1,4 @@
-import type { Prisma } from '@prisma/client';
+import type { bookingstatus, Prisma } from '@prisma/client';
 import { prisma } from '../prisma/Client.js';
 import { acquireLock } from '../config/redis.config.js';
 
@@ -6,15 +6,16 @@ export const CreatBooking=async(bookingdata:Prisma.bookingCreateInput)=>{
   const hotelid = bookingdata.hotelid as number;
   const lockKey = `lock:booking:hotel:${hotelid}`;
 
-  const release = await acquireLock(lockKey, 500000);
+  const release = await acquireLock(lockKey, 50000);
   if (!release) {
-    throw new Error('This hotel is being booked by someone else, please try again');
+    return('This hotel is being booked by someone else, please try again');
   }
-
+  
   try {
     return await prisma.booking.create({ data: bookingdata });
-  } finally {
+  } catch(e) {
     await release();
+    throw e;
   }
 }
 
@@ -32,12 +33,11 @@ return updatebooking;
 }
 export const Getuuid=async(bookingid:number,tx:any)=>{
   const results = await tx.$queryRaw<any[]>`
-    SELECT uuid FROM "Booking" 
+    SELECT uuid FROM "booking" 
     WHERE id = ${bookingid} 
     FOR UPDATE
   `;
 
   const resultuuid = results[0];
-  console.log(resultuuid)
  return resultuuid ? resultuuid.uuid : null;
 }

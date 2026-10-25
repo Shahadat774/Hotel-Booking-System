@@ -5,5 +5,5 @@ import { FinalBookingValidate } from '../validation/finalbooking.validate.js';
 import { FinalBookingfun } from '../controller/Finalbooking.controller.js';
 const route=express.Router()
 route.post('/',Bookingvalidate, Creatbookfuntion)
-route.put('/:userid/:uuid',FinalBookingValidate,FinalBookingfun)
+route.put('/:userid',FinalBookingValidate,FinalBookingfun)
 export default route
