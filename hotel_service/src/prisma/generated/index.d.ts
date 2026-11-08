@@ -18,6 +18,33 @@ export type PrismaPromise<T> = $Public.PrismaPromise<T>
  * 
  */
 export type Hotel = $Result.DefaultSelection<Prisma.$HotelPayload>
+/**
+ * Model Room_category
+ * 
+ */
+export type Room_category = $Result.DefaultSelection<Prisma.$Room_categoryPayload>
+/**
+ * Model Room
+ * 
+ */
+export type Room = $Result.DefaultSelection<Prisma.$RoomPayload>
+
+/**
+ * Enums
+ */
+export namespace $Enums {
+  export const roomtype: {
+  single: 'single',
+  double: 'double'
+};
+
+export type roomtype = (typeof roomtype)[keyof typeof roomtype]
+
+}
+
+export type roomtype = $Enums.roomtype
+
+export const roomtype: typeof $Enums.roomtype
 
 /**
  * ##  Prisma Client ʲˢ
@@ -149,6 +176,26 @@ export class PrismaClient<
     * ```
     */
   get hotel(): Prisma.HotelDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.room_category`: Exposes CRUD operations for the **Room_category** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Room_categories
+    * const room_categories = await prisma.room_category.findMany()
+    * ```
+    */
+  get room_category(): Prisma.Room_categoryDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.room`: Exposes CRUD operations for the **Room** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Rooms
+    * const rooms = await prisma.room.findMany()
+    * ```
+    */
+  get room(): Prisma.RoomDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -596,7 +643,9 @@ export namespace Prisma {
 
 
   export const ModelName: {
-    Hotel: 'Hotel'
+    Hotel: 'Hotel',
+    Room_category: 'Room_category',
+    Room: 'Room'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -612,7 +661,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "hotel"
+      modelProps: "hotel" | "room_category" | "room"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -687,6 +736,154 @@ export namespace Prisma {
           count: {
             args: Prisma.HotelCountArgs<ExtArgs>
             result: $Utils.Optional<HotelCountAggregateOutputType> | number
+          }
+        }
+      }
+      Room_category: {
+        payload: Prisma.$Room_categoryPayload<ExtArgs>
+        fields: Prisma.Room_categoryFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.Room_categoryFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$Room_categoryPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.Room_categoryFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$Room_categoryPayload>
+          }
+          findFirst: {
+            args: Prisma.Room_categoryFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$Room_categoryPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.Room_categoryFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$Room_categoryPayload>
+          }
+          findMany: {
+            args: Prisma.Room_categoryFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$Room_categoryPayload>[]
+          }
+          create: {
+            args: Prisma.Room_categoryCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$Room_categoryPayload>
+          }
+          createMany: {
+            args: Prisma.Room_categoryCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.Room_categoryCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$Room_categoryPayload>[]
+          }
+          delete: {
+            args: Prisma.Room_categoryDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$Room_categoryPayload>
+          }
+          update: {
+            args: Prisma.Room_categoryUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$Room_categoryPayload>
+          }
+          deleteMany: {
+            args: Prisma.Room_categoryDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.Room_categoryUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.Room_categoryUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$Room_categoryPayload>[]
+          }
+          upsert: {
+            args: Prisma.Room_categoryUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$Room_categoryPayload>
+          }
+          aggregate: {
+            args: Prisma.Room_categoryAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateRoom_category>
+          }
+          groupBy: {
+            args: Prisma.Room_categoryGroupByArgs<ExtArgs>
+            result: $Utils.Optional<Room_categoryGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.Room_categoryCountArgs<ExtArgs>
+            result: $Utils.Optional<Room_categoryCountAggregateOutputType> | number
+          }
+        }
+      }
+      Room: {
+        payload: Prisma.$RoomPayload<ExtArgs>
+        fields: Prisma.RoomFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.RoomFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RoomPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.RoomFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RoomPayload>
+          }
+          findFirst: {
+            args: Prisma.RoomFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RoomPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.RoomFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RoomPayload>
+          }
+          findMany: {
+            args: Prisma.RoomFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RoomPayload>[]
+          }
+          create: {
+            args: Prisma.RoomCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RoomPayload>
+          }
+          createMany: {
+            args: Prisma.RoomCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.RoomCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RoomPayload>[]
+          }
+          delete: {
+            args: Prisma.RoomDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RoomPayload>
+          }
+          update: {
+            args: Prisma.RoomUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RoomPayload>
+          }
+          deleteMany: {
+            args: Prisma.RoomDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.RoomUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.RoomUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RoomPayload>[]
+          }
+          upsert: {
+            args: Prisma.RoomUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RoomPayload>
+          }
+          aggregate: {
+            args: Prisma.RoomAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateRoom>
+          }
+          groupBy: {
+            args: Prisma.RoomGroupByArgs<ExtArgs>
+            result: $Utils.Optional<RoomGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.RoomCountArgs<ExtArgs>
+            result: $Utils.Optional<RoomCountAggregateOutputType> | number
           }
         }
       }
@@ -814,6 +1011,8 @@ export namespace Prisma {
   }
   export type GlobalOmitConfig = {
     hotel?: HotelOmit
+    room_category?: Room_categoryOmit
+    room?: RoomOmit
   }
 
   /* Types for Logging */
@@ -888,6 +1087,76 @@ export namespace Prisma {
    * Count Types
    */
 
+
+  /**
+   * Count Type HotelCountOutputType
+   */
+
+  export type HotelCountOutputType = {
+    room_categories: number
+    rooms: number
+  }
+
+  export type HotelCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    room_categories?: boolean | HotelCountOutputTypeCountRoom_categoriesArgs
+    rooms?: boolean | HotelCountOutputTypeCountRoomsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * HotelCountOutputType without action
+   */
+  export type HotelCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HotelCountOutputType
+     */
+    select?: HotelCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * HotelCountOutputType without action
+   */
+  export type HotelCountOutputTypeCountRoom_categoriesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: Room_categoryWhereInput
+  }
+
+  /**
+   * HotelCountOutputType without action
+   */
+  export type HotelCountOutputTypeCountRoomsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: RoomWhereInput
+  }
+
+
+  /**
+   * Count Type Room_categoryCountOutputType
+   */
+
+  export type Room_categoryCountOutputType = {
+    rooms: number
+  }
+
+  export type Room_categoryCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    rooms?: boolean | Room_categoryCountOutputTypeCountRoomsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * Room_categoryCountOutputType without action
+   */
+  export type Room_categoryCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Room_categoryCountOutputType
+     */
+    select?: Room_categoryCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * Room_categoryCountOutputType without action
+   */
+  export type Room_categoryCountOutputTypeCountRoomsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: RoomWhereInput
+  }
 
 
   /**
@@ -1124,6 +1393,9 @@ export namespace Prisma {
     address?: boolean
     rating?: boolean
     ratingCount?: boolean
+    room_categories?: boolean | Hotel$room_categoriesArgs<ExtArgs>
+    rooms?: boolean | Hotel$roomsArgs<ExtArgs>
+    _count?: boolean | HotelCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["hotel"]>
 
   export type HotelSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -1160,10 +1432,20 @@ export namespace Prisma {
   }
 
   export type HotelOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "description" | "createdAt" | "updatedAt" | "address" | "rating" | "ratingCount", ExtArgs["result"]["hotel"]>
+  export type HotelInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    room_categories?: boolean | Hotel$room_categoriesArgs<ExtArgs>
+    rooms?: boolean | Hotel$roomsArgs<ExtArgs>
+    _count?: boolean | HotelCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type HotelIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+  export type HotelIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
 
   export type $HotelPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Hotel"
-    objects: {}
+    objects: {
+      room_categories: Prisma.$Room_categoryPayload<ExtArgs>[]
+      rooms: Prisma.$RoomPayload<ExtArgs>[]
+    }
     scalars: $Extensions.GetPayloadResult<{
       id: number
       name: string
@@ -1567,6 +1849,8 @@ export namespace Prisma {
    */
   export interface Prisma__HotelClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
+    room_categories<T extends Hotel$room_categoriesArgs<ExtArgs> = {}>(args?: Subset<T, Hotel$room_categoriesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$Room_categoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    rooms<T extends Hotel$roomsArgs<ExtArgs> = {}>(args?: Subset<T, Hotel$roomsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RoomPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1621,6 +1905,10 @@ export namespace Prisma {
      */
     omit?: HotelOmit<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HotelInclude<ExtArgs> | null
+    /**
      * Filter, which Hotel to fetch.
      */
     where: HotelWhereUniqueInput
@@ -1639,6 +1927,10 @@ export namespace Prisma {
      */
     omit?: HotelOmit<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HotelInclude<ExtArgs> | null
+    /**
      * Filter, which Hotel to fetch.
      */
     where: HotelWhereUniqueInput
@@ -1656,6 +1948,10 @@ export namespace Prisma {
      * Omit specific fields from the Hotel
      */
     omit?: HotelOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HotelInclude<ExtArgs> | null
     /**
      * Filter, which Hotel to fetch.
      */
@@ -1705,6 +2001,10 @@ export namespace Prisma {
      */
     omit?: HotelOmit<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HotelInclude<ExtArgs> | null
+    /**
      * Filter, which Hotel to fetch.
      */
     where?: HotelWhereInput
@@ -1752,6 +2052,10 @@ export namespace Prisma {
      * Omit specific fields from the Hotel
      */
     omit?: HotelOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HotelInclude<ExtArgs> | null
     /**
      * Filter, which Hotels to fetch.
      */
@@ -1801,6 +2105,10 @@ export namespace Prisma {
      */
     omit?: HotelOmit<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HotelInclude<ExtArgs> | null
+    /**
      * The data needed to create a Hotel.
      */
     data: XOR<HotelCreateInput, HotelUncheckedCreateInput>
@@ -1848,6 +2156,10 @@ export namespace Prisma {
      * Omit specific fields from the Hotel
      */
     omit?: HotelOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HotelInclude<ExtArgs> | null
     /**
      * The data needed to update a Hotel.
      */
@@ -1915,6 +2227,10 @@ export namespace Prisma {
      */
     omit?: HotelOmit<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HotelInclude<ExtArgs> | null
+    /**
      * The filter to search for the Hotel to update in case it exists.
      */
     where: HotelWhereUniqueInput
@@ -1941,6 +2257,10 @@ export namespace Prisma {
      */
     omit?: HotelOmit<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HotelInclude<ExtArgs> | null
+    /**
      * Filter which Hotel to delete.
      */
     where: HotelWhereUniqueInput
@@ -1961,6 +2281,54 @@ export namespace Prisma {
   }
 
   /**
+   * Hotel.room_categories
+   */
+  export type Hotel$room_categoriesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Room_category
+     */
+    select?: Room_categorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Room_category
+     */
+    omit?: Room_categoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: Room_categoryInclude<ExtArgs> | null
+    where?: Room_categoryWhereInput
+    orderBy?: Room_categoryOrderByWithRelationInput | Room_categoryOrderByWithRelationInput[]
+    cursor?: Room_categoryWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: Room_categoryScalarFieldEnum | Room_categoryScalarFieldEnum[]
+  }
+
+  /**
+   * Hotel.rooms
+   */
+  export type Hotel$roomsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Room
+     */
+    select?: RoomSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Room
+     */
+    omit?: RoomOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RoomInclude<ExtArgs> | null
+    where?: RoomWhereInput
+    orderBy?: RoomOrderByWithRelationInput | RoomOrderByWithRelationInput[]
+    cursor?: RoomWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: RoomScalarFieldEnum | RoomScalarFieldEnum[]
+  }
+
+  /**
    * Hotel without action
    */
   export type HotelDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -1972,6 +2340,2318 @@ export namespace Prisma {
      * Omit specific fields from the Hotel
      */
     omit?: HotelOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HotelInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model Room_category
+   */
+
+  export type AggregateRoom_category = {
+    _count: Room_categoryCountAggregateOutputType | null
+    _avg: Room_categoryAvgAggregateOutputType | null
+    _sum: Room_categorySumAggregateOutputType | null
+    _min: Room_categoryMinAggregateOutputType | null
+    _max: Room_categoryMaxAggregateOutputType | null
+  }
+
+  export type Room_categoryAvgAggregateOutputType = {
+    id: number | null
+    hotel_id: number | null
+    price: number | null
+  }
+
+  export type Room_categorySumAggregateOutputType = {
+    id: number | null
+    hotel_id: number | null
+    price: number | null
+  }
+
+  export type Room_categoryMinAggregateOutputType = {
+    id: number | null
+    hotel_id: number | null
+    room_type: $Enums.roomtype | null
+    price: number | null
+    createdat: Date | null
+    updatedat: Date | null
+  }
+
+  export type Room_categoryMaxAggregateOutputType = {
+    id: number | null
+    hotel_id: number | null
+    room_type: $Enums.roomtype | null
+    price: number | null
+    createdat: Date | null
+    updatedat: Date | null
+  }
+
+  export type Room_categoryCountAggregateOutputType = {
+    id: number
+    hotel_id: number
+    room_type: number
+    price: number
+    createdat: number
+    updatedat: number
+    _all: number
+  }
+
+
+  export type Room_categoryAvgAggregateInputType = {
+    id?: true
+    hotel_id?: true
+    price?: true
+  }
+
+  export type Room_categorySumAggregateInputType = {
+    id?: true
+    hotel_id?: true
+    price?: true
+  }
+
+  export type Room_categoryMinAggregateInputType = {
+    id?: true
+    hotel_id?: true
+    room_type?: true
+    price?: true
+    createdat?: true
+    updatedat?: true
+  }
+
+  export type Room_categoryMaxAggregateInputType = {
+    id?: true
+    hotel_id?: true
+    room_type?: true
+    price?: true
+    createdat?: true
+    updatedat?: true
+  }
+
+  export type Room_categoryCountAggregateInputType = {
+    id?: true
+    hotel_id?: true
+    room_type?: true
+    price?: true
+    createdat?: true
+    updatedat?: true
+    _all?: true
+  }
+
+  export type Room_categoryAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Room_category to aggregate.
+     */
+    where?: Room_categoryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Room_categories to fetch.
+     */
+    orderBy?: Room_categoryOrderByWithRelationInput | Room_categoryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: Room_categoryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Room_categories from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Room_categories.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Room_categories
+    **/
+    _count?: true | Room_categoryCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: Room_categoryAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: Room_categorySumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: Room_categoryMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: Room_categoryMaxAggregateInputType
+  }
+
+  export type GetRoom_categoryAggregateType<T extends Room_categoryAggregateArgs> = {
+        [P in keyof T & keyof AggregateRoom_category]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateRoom_category[P]>
+      : GetScalarType<T[P], AggregateRoom_category[P]>
+  }
+
+
+
+
+  export type Room_categoryGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: Room_categoryWhereInput
+    orderBy?: Room_categoryOrderByWithAggregationInput | Room_categoryOrderByWithAggregationInput[]
+    by: Room_categoryScalarFieldEnum[] | Room_categoryScalarFieldEnum
+    having?: Room_categoryScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: Room_categoryCountAggregateInputType | true
+    _avg?: Room_categoryAvgAggregateInputType
+    _sum?: Room_categorySumAggregateInputType
+    _min?: Room_categoryMinAggregateInputType
+    _max?: Room_categoryMaxAggregateInputType
+  }
+
+  export type Room_categoryGroupByOutputType = {
+    id: number
+    hotel_id: number
+    room_type: $Enums.roomtype
+    price: number
+    createdat: Date
+    updatedat: Date
+    _count: Room_categoryCountAggregateOutputType | null
+    _avg: Room_categoryAvgAggregateOutputType | null
+    _sum: Room_categorySumAggregateOutputType | null
+    _min: Room_categoryMinAggregateOutputType | null
+    _max: Room_categoryMaxAggregateOutputType | null
+  }
+
+  type GetRoom_categoryGroupByPayload<T extends Room_categoryGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<Room_categoryGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof Room_categoryGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], Room_categoryGroupByOutputType[P]>
+            : GetScalarType<T[P], Room_categoryGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type Room_categorySelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    hotel_id?: boolean
+    room_type?: boolean
+    price?: boolean
+    createdat?: boolean
+    updatedat?: boolean
+    hotel?: boolean | HotelDefaultArgs<ExtArgs>
+    rooms?: boolean | Room_category$roomsArgs<ExtArgs>
+    _count?: boolean | Room_categoryCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["room_category"]>
+
+  export type Room_categorySelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    hotel_id?: boolean
+    room_type?: boolean
+    price?: boolean
+    createdat?: boolean
+    updatedat?: boolean
+    hotel?: boolean | HotelDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["room_category"]>
+
+  export type Room_categorySelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    hotel_id?: boolean
+    room_type?: boolean
+    price?: boolean
+    createdat?: boolean
+    updatedat?: boolean
+    hotel?: boolean | HotelDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["room_category"]>
+
+  export type Room_categorySelectScalar = {
+    id?: boolean
+    hotel_id?: boolean
+    room_type?: boolean
+    price?: boolean
+    createdat?: boolean
+    updatedat?: boolean
+  }
+
+  export type Room_categoryOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "hotel_id" | "room_type" | "price" | "createdat" | "updatedat", ExtArgs["result"]["room_category"]>
+  export type Room_categoryInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    hotel?: boolean | HotelDefaultArgs<ExtArgs>
+    rooms?: boolean | Room_category$roomsArgs<ExtArgs>
+    _count?: boolean | Room_categoryCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type Room_categoryIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    hotel?: boolean | HotelDefaultArgs<ExtArgs>
+  }
+  export type Room_categoryIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    hotel?: boolean | HotelDefaultArgs<ExtArgs>
+  }
+
+  export type $Room_categoryPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Room_category"
+    objects: {
+      hotel: Prisma.$HotelPayload<ExtArgs>
+      rooms: Prisma.$RoomPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      hotel_id: number
+      room_type: $Enums.roomtype
+      price: number
+      createdat: Date
+      updatedat: Date
+    }, ExtArgs["result"]["room_category"]>
+    composites: {}
+  }
+
+  type Room_categoryGetPayload<S extends boolean | null | undefined | Room_categoryDefaultArgs> = $Result.GetResult<Prisma.$Room_categoryPayload, S>
+
+  type Room_categoryCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<Room_categoryFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: Room_categoryCountAggregateInputType | true
+    }
+
+  export interface Room_categoryDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Room_category'], meta: { name: 'Room_category' } }
+    /**
+     * Find zero or one Room_category that matches the filter.
+     * @param {Room_categoryFindUniqueArgs} args - Arguments to find a Room_category
+     * @example
+     * // Get one Room_category
+     * const room_category = await prisma.room_category.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends Room_categoryFindUniqueArgs>(args: SelectSubset<T, Room_categoryFindUniqueArgs<ExtArgs>>): Prisma__Room_categoryClient<$Result.GetResult<Prisma.$Room_categoryPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Room_category that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {Room_categoryFindUniqueOrThrowArgs} args - Arguments to find a Room_category
+     * @example
+     * // Get one Room_category
+     * const room_category = await prisma.room_category.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends Room_categoryFindUniqueOrThrowArgs>(args: SelectSubset<T, Room_categoryFindUniqueOrThrowArgs<ExtArgs>>): Prisma__Room_categoryClient<$Result.GetResult<Prisma.$Room_categoryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Room_category that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {Room_categoryFindFirstArgs} args - Arguments to find a Room_category
+     * @example
+     * // Get one Room_category
+     * const room_category = await prisma.room_category.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends Room_categoryFindFirstArgs>(args?: SelectSubset<T, Room_categoryFindFirstArgs<ExtArgs>>): Prisma__Room_categoryClient<$Result.GetResult<Prisma.$Room_categoryPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Room_category that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {Room_categoryFindFirstOrThrowArgs} args - Arguments to find a Room_category
+     * @example
+     * // Get one Room_category
+     * const room_category = await prisma.room_category.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends Room_categoryFindFirstOrThrowArgs>(args?: SelectSubset<T, Room_categoryFindFirstOrThrowArgs<ExtArgs>>): Prisma__Room_categoryClient<$Result.GetResult<Prisma.$Room_categoryPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Room_categories that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {Room_categoryFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Room_categories
+     * const room_categories = await prisma.room_category.findMany()
+     * 
+     * // Get first 10 Room_categories
+     * const room_categories = await prisma.room_category.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const room_categoryWithIdOnly = await prisma.room_category.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends Room_categoryFindManyArgs>(args?: SelectSubset<T, Room_categoryFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$Room_categoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Room_category.
+     * @param {Room_categoryCreateArgs} args - Arguments to create a Room_category.
+     * @example
+     * // Create one Room_category
+     * const Room_category = await prisma.room_category.create({
+     *   data: {
+     *     // ... data to create a Room_category
+     *   }
+     * })
+     * 
+     */
+    create<T extends Room_categoryCreateArgs>(args: SelectSubset<T, Room_categoryCreateArgs<ExtArgs>>): Prisma__Room_categoryClient<$Result.GetResult<Prisma.$Room_categoryPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Room_categories.
+     * @param {Room_categoryCreateManyArgs} args - Arguments to create many Room_categories.
+     * @example
+     * // Create many Room_categories
+     * const room_category = await prisma.room_category.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends Room_categoryCreateManyArgs>(args?: SelectSubset<T, Room_categoryCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Room_categories and returns the data saved in the database.
+     * @param {Room_categoryCreateManyAndReturnArgs} args - Arguments to create many Room_categories.
+     * @example
+     * // Create many Room_categories
+     * const room_category = await prisma.room_category.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Room_categories and only return the `id`
+     * const room_categoryWithIdOnly = await prisma.room_category.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends Room_categoryCreateManyAndReturnArgs>(args?: SelectSubset<T, Room_categoryCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$Room_categoryPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Room_category.
+     * @param {Room_categoryDeleteArgs} args - Arguments to delete one Room_category.
+     * @example
+     * // Delete one Room_category
+     * const Room_category = await prisma.room_category.delete({
+     *   where: {
+     *     // ... filter to delete one Room_category
+     *   }
+     * })
+     * 
+     */
+    delete<T extends Room_categoryDeleteArgs>(args: SelectSubset<T, Room_categoryDeleteArgs<ExtArgs>>): Prisma__Room_categoryClient<$Result.GetResult<Prisma.$Room_categoryPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Room_category.
+     * @param {Room_categoryUpdateArgs} args - Arguments to update one Room_category.
+     * @example
+     * // Update one Room_category
+     * const room_category = await prisma.room_category.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends Room_categoryUpdateArgs>(args: SelectSubset<T, Room_categoryUpdateArgs<ExtArgs>>): Prisma__Room_categoryClient<$Result.GetResult<Prisma.$Room_categoryPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Room_categories.
+     * @param {Room_categoryDeleteManyArgs} args - Arguments to filter Room_categories to delete.
+     * @example
+     * // Delete a few Room_categories
+     * const { count } = await prisma.room_category.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends Room_categoryDeleteManyArgs>(args?: SelectSubset<T, Room_categoryDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Room_categories.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {Room_categoryUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Room_categories
+     * const room_category = await prisma.room_category.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends Room_categoryUpdateManyArgs>(args: SelectSubset<T, Room_categoryUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Room_categories and returns the data updated in the database.
+     * @param {Room_categoryUpdateManyAndReturnArgs} args - Arguments to update many Room_categories.
+     * @example
+     * // Update many Room_categories
+     * const room_category = await prisma.room_category.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Room_categories and only return the `id`
+     * const room_categoryWithIdOnly = await prisma.room_category.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends Room_categoryUpdateManyAndReturnArgs>(args: SelectSubset<T, Room_categoryUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$Room_categoryPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Room_category.
+     * @param {Room_categoryUpsertArgs} args - Arguments to update or create a Room_category.
+     * @example
+     * // Update or create a Room_category
+     * const room_category = await prisma.room_category.upsert({
+     *   create: {
+     *     // ... data to create a Room_category
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Room_category we want to update
+     *   }
+     * })
+     */
+    upsert<T extends Room_categoryUpsertArgs>(args: SelectSubset<T, Room_categoryUpsertArgs<ExtArgs>>): Prisma__Room_categoryClient<$Result.GetResult<Prisma.$Room_categoryPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Room_categories.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {Room_categoryCountArgs} args - Arguments to filter Room_categories to count.
+     * @example
+     * // Count the number of Room_categories
+     * const count = await prisma.room_category.count({
+     *   where: {
+     *     // ... the filter for the Room_categories we want to count
+     *   }
+     * })
+    **/
+    count<T extends Room_categoryCountArgs>(
+      args?: Subset<T, Room_categoryCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], Room_categoryCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Room_category.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {Room_categoryAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends Room_categoryAggregateArgs>(args: Subset<T, Room_categoryAggregateArgs>): Prisma.PrismaPromise<GetRoom_categoryAggregateType<T>>
+
+    /**
+     * Group by Room_category.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {Room_categoryGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends Room_categoryGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: Room_categoryGroupByArgs['orderBy'] }
+        : { orderBy?: Room_categoryGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, Room_categoryGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetRoom_categoryGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Room_category model
+   */
+  readonly fields: Room_categoryFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Room_category.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__Room_categoryClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    hotel<T extends HotelDefaultArgs<ExtArgs> = {}>(args?: Subset<T, HotelDefaultArgs<ExtArgs>>): Prisma__HotelClient<$Result.GetResult<Prisma.$HotelPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    rooms<T extends Room_category$roomsArgs<ExtArgs> = {}>(args?: Subset<T, Room_category$roomsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RoomPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Room_category model
+   */
+  interface Room_categoryFieldRefs {
+    readonly id: FieldRef<"Room_category", 'Int'>
+    readonly hotel_id: FieldRef<"Room_category", 'Int'>
+    readonly room_type: FieldRef<"Room_category", 'roomtype'>
+    readonly price: FieldRef<"Room_category", 'Int'>
+    readonly createdat: FieldRef<"Room_category", 'DateTime'>
+    readonly updatedat: FieldRef<"Room_category", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Room_category findUnique
+   */
+  export type Room_categoryFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Room_category
+     */
+    select?: Room_categorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Room_category
+     */
+    omit?: Room_categoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: Room_categoryInclude<ExtArgs> | null
+    /**
+     * Filter, which Room_category to fetch.
+     */
+    where: Room_categoryWhereUniqueInput
+  }
+
+  /**
+   * Room_category findUniqueOrThrow
+   */
+  export type Room_categoryFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Room_category
+     */
+    select?: Room_categorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Room_category
+     */
+    omit?: Room_categoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: Room_categoryInclude<ExtArgs> | null
+    /**
+     * Filter, which Room_category to fetch.
+     */
+    where: Room_categoryWhereUniqueInput
+  }
+
+  /**
+   * Room_category findFirst
+   */
+  export type Room_categoryFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Room_category
+     */
+    select?: Room_categorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Room_category
+     */
+    omit?: Room_categoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: Room_categoryInclude<ExtArgs> | null
+    /**
+     * Filter, which Room_category to fetch.
+     */
+    where?: Room_categoryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Room_categories to fetch.
+     */
+    orderBy?: Room_categoryOrderByWithRelationInput | Room_categoryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Room_categories.
+     */
+    cursor?: Room_categoryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Room_categories from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Room_categories.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Room_categories.
+     */
+    distinct?: Room_categoryScalarFieldEnum | Room_categoryScalarFieldEnum[]
+  }
+
+  /**
+   * Room_category findFirstOrThrow
+   */
+  export type Room_categoryFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Room_category
+     */
+    select?: Room_categorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Room_category
+     */
+    omit?: Room_categoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: Room_categoryInclude<ExtArgs> | null
+    /**
+     * Filter, which Room_category to fetch.
+     */
+    where?: Room_categoryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Room_categories to fetch.
+     */
+    orderBy?: Room_categoryOrderByWithRelationInput | Room_categoryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Room_categories.
+     */
+    cursor?: Room_categoryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Room_categories from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Room_categories.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Room_categories.
+     */
+    distinct?: Room_categoryScalarFieldEnum | Room_categoryScalarFieldEnum[]
+  }
+
+  /**
+   * Room_category findMany
+   */
+  export type Room_categoryFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Room_category
+     */
+    select?: Room_categorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Room_category
+     */
+    omit?: Room_categoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: Room_categoryInclude<ExtArgs> | null
+    /**
+     * Filter, which Room_categories to fetch.
+     */
+    where?: Room_categoryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Room_categories to fetch.
+     */
+    orderBy?: Room_categoryOrderByWithRelationInput | Room_categoryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Room_categories.
+     */
+    cursor?: Room_categoryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Room_categories from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Room_categories.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Room_categories.
+     */
+    distinct?: Room_categoryScalarFieldEnum | Room_categoryScalarFieldEnum[]
+  }
+
+  /**
+   * Room_category create
+   */
+  export type Room_categoryCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Room_category
+     */
+    select?: Room_categorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Room_category
+     */
+    omit?: Room_categoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: Room_categoryInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Room_category.
+     */
+    data: XOR<Room_categoryCreateInput, Room_categoryUncheckedCreateInput>
+  }
+
+  /**
+   * Room_category createMany
+   */
+  export type Room_categoryCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Room_categories.
+     */
+    data: Room_categoryCreateManyInput | Room_categoryCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Room_category createManyAndReturn
+   */
+  export type Room_categoryCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Room_category
+     */
+    select?: Room_categorySelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Room_category
+     */
+    omit?: Room_categoryOmit<ExtArgs> | null
+    /**
+     * The data used to create many Room_categories.
+     */
+    data: Room_categoryCreateManyInput | Room_categoryCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: Room_categoryIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Room_category update
+   */
+  export type Room_categoryUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Room_category
+     */
+    select?: Room_categorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Room_category
+     */
+    omit?: Room_categoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: Room_categoryInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Room_category.
+     */
+    data: XOR<Room_categoryUpdateInput, Room_categoryUncheckedUpdateInput>
+    /**
+     * Choose, which Room_category to update.
+     */
+    where: Room_categoryWhereUniqueInput
+  }
+
+  /**
+   * Room_category updateMany
+   */
+  export type Room_categoryUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Room_categories.
+     */
+    data: XOR<Room_categoryUpdateManyMutationInput, Room_categoryUncheckedUpdateManyInput>
+    /**
+     * Filter which Room_categories to update
+     */
+    where?: Room_categoryWhereInput
+    /**
+     * Limit how many Room_categories to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Room_category updateManyAndReturn
+   */
+  export type Room_categoryUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Room_category
+     */
+    select?: Room_categorySelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Room_category
+     */
+    omit?: Room_categoryOmit<ExtArgs> | null
+    /**
+     * The data used to update Room_categories.
+     */
+    data: XOR<Room_categoryUpdateManyMutationInput, Room_categoryUncheckedUpdateManyInput>
+    /**
+     * Filter which Room_categories to update
+     */
+    where?: Room_categoryWhereInput
+    /**
+     * Limit how many Room_categories to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: Room_categoryIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Room_category upsert
+   */
+  export type Room_categoryUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Room_category
+     */
+    select?: Room_categorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Room_category
+     */
+    omit?: Room_categoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: Room_categoryInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Room_category to update in case it exists.
+     */
+    where: Room_categoryWhereUniqueInput
+    /**
+     * In case the Room_category found by the `where` argument doesn't exist, create a new Room_category with this data.
+     */
+    create: XOR<Room_categoryCreateInput, Room_categoryUncheckedCreateInput>
+    /**
+     * In case the Room_category was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<Room_categoryUpdateInput, Room_categoryUncheckedUpdateInput>
+  }
+
+  /**
+   * Room_category delete
+   */
+  export type Room_categoryDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Room_category
+     */
+    select?: Room_categorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Room_category
+     */
+    omit?: Room_categoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: Room_categoryInclude<ExtArgs> | null
+    /**
+     * Filter which Room_category to delete.
+     */
+    where: Room_categoryWhereUniqueInput
+  }
+
+  /**
+   * Room_category deleteMany
+   */
+  export type Room_categoryDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Room_categories to delete
+     */
+    where?: Room_categoryWhereInput
+    /**
+     * Limit how many Room_categories to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Room_category.rooms
+   */
+  export type Room_category$roomsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Room
+     */
+    select?: RoomSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Room
+     */
+    omit?: RoomOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RoomInclude<ExtArgs> | null
+    where?: RoomWhereInput
+    orderBy?: RoomOrderByWithRelationInput | RoomOrderByWithRelationInput[]
+    cursor?: RoomWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: RoomScalarFieldEnum | RoomScalarFieldEnum[]
+  }
+
+  /**
+   * Room_category without action
+   */
+  export type Room_categoryDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Room_category
+     */
+    select?: Room_categorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Room_category
+     */
+    omit?: Room_categoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: Room_categoryInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model Room
+   */
+
+  export type AggregateRoom = {
+    _count: RoomCountAggregateOutputType | null
+    _avg: RoomAvgAggregateOutputType | null
+    _sum: RoomSumAggregateOutputType | null
+    _min: RoomMinAggregateOutputType | null
+    _max: RoomMaxAggregateOutputType | null
+  }
+
+  export type RoomAvgAggregateOutputType = {
+    id: number | null
+    hotel_id: number | null
+    room_number: number | null
+    room_category_id: number | null
+    booking_id: number | null
+  }
+
+  export type RoomSumAggregateOutputType = {
+    id: number | null
+    hotel_id: number | null
+    room_number: number | null
+    room_category_id: number | null
+    booking_id: number | null
+  }
+
+  export type RoomMinAggregateOutputType = {
+    id: number | null
+    hotel_id: number | null
+    DOA: Date | null
+    room_number: number | null
+    room_category_id: number | null
+    booking_id: number | null
+    createdat: Date | null
+    updatedat: Date | null
+  }
+
+  export type RoomMaxAggregateOutputType = {
+    id: number | null
+    hotel_id: number | null
+    DOA: Date | null
+    room_number: number | null
+    room_category_id: number | null
+    booking_id: number | null
+    createdat: Date | null
+    updatedat: Date | null
+  }
+
+  export type RoomCountAggregateOutputType = {
+    id: number
+    hotel_id: number
+    DOA: number
+    room_number: number
+    room_category_id: number
+    booking_id: number
+    createdat: number
+    updatedat: number
+    _all: number
+  }
+
+
+  export type RoomAvgAggregateInputType = {
+    id?: true
+    hotel_id?: true
+    room_number?: true
+    room_category_id?: true
+    booking_id?: true
+  }
+
+  export type RoomSumAggregateInputType = {
+    id?: true
+    hotel_id?: true
+    room_number?: true
+    room_category_id?: true
+    booking_id?: true
+  }
+
+  export type RoomMinAggregateInputType = {
+    id?: true
+    hotel_id?: true
+    DOA?: true
+    room_number?: true
+    room_category_id?: true
+    booking_id?: true
+    createdat?: true
+    updatedat?: true
+  }
+
+  export type RoomMaxAggregateInputType = {
+    id?: true
+    hotel_id?: true
+    DOA?: true
+    room_number?: true
+    room_category_id?: true
+    booking_id?: true
+    createdat?: true
+    updatedat?: true
+  }
+
+  export type RoomCountAggregateInputType = {
+    id?: true
+    hotel_id?: true
+    DOA?: true
+    room_number?: true
+    room_category_id?: true
+    booking_id?: true
+    createdat?: true
+    updatedat?: true
+    _all?: true
+  }
+
+  export type RoomAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Room to aggregate.
+     */
+    where?: RoomWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Rooms to fetch.
+     */
+    orderBy?: RoomOrderByWithRelationInput | RoomOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: RoomWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Rooms from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Rooms.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Rooms
+    **/
+    _count?: true | RoomCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: RoomAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: RoomSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: RoomMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: RoomMaxAggregateInputType
+  }
+
+  export type GetRoomAggregateType<T extends RoomAggregateArgs> = {
+        [P in keyof T & keyof AggregateRoom]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateRoom[P]>
+      : GetScalarType<T[P], AggregateRoom[P]>
+  }
+
+
+
+
+  export type RoomGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: RoomWhereInput
+    orderBy?: RoomOrderByWithAggregationInput | RoomOrderByWithAggregationInput[]
+    by: RoomScalarFieldEnum[] | RoomScalarFieldEnum
+    having?: RoomScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: RoomCountAggregateInputType | true
+    _avg?: RoomAvgAggregateInputType
+    _sum?: RoomSumAggregateInputType
+    _min?: RoomMinAggregateInputType
+    _max?: RoomMaxAggregateInputType
+  }
+
+  export type RoomGroupByOutputType = {
+    id: number
+    hotel_id: number
+    DOA: Date
+    room_number: number
+    room_category_id: number
+    booking_id: number | null
+    createdat: Date
+    updatedat: Date
+    _count: RoomCountAggregateOutputType | null
+    _avg: RoomAvgAggregateOutputType | null
+    _sum: RoomSumAggregateOutputType | null
+    _min: RoomMinAggregateOutputType | null
+    _max: RoomMaxAggregateOutputType | null
+  }
+
+  type GetRoomGroupByPayload<T extends RoomGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<RoomGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof RoomGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], RoomGroupByOutputType[P]>
+            : GetScalarType<T[P], RoomGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type RoomSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    hotel_id?: boolean
+    DOA?: boolean
+    room_number?: boolean
+    room_category_id?: boolean
+    booking_id?: boolean
+    createdat?: boolean
+    updatedat?: boolean
+    hotel?: boolean | HotelDefaultArgs<ExtArgs>
+    room_category?: boolean | Room_categoryDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["room"]>
+
+  export type RoomSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    hotel_id?: boolean
+    DOA?: boolean
+    room_number?: boolean
+    room_category_id?: boolean
+    booking_id?: boolean
+    createdat?: boolean
+    updatedat?: boolean
+    hotel?: boolean | HotelDefaultArgs<ExtArgs>
+    room_category?: boolean | Room_categoryDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["room"]>
+
+  export type RoomSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    hotel_id?: boolean
+    DOA?: boolean
+    room_number?: boolean
+    room_category_id?: boolean
+    booking_id?: boolean
+    createdat?: boolean
+    updatedat?: boolean
+    hotel?: boolean | HotelDefaultArgs<ExtArgs>
+    room_category?: boolean | Room_categoryDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["room"]>
+
+  export type RoomSelectScalar = {
+    id?: boolean
+    hotel_id?: boolean
+    DOA?: boolean
+    room_number?: boolean
+    room_category_id?: boolean
+    booking_id?: boolean
+    createdat?: boolean
+    updatedat?: boolean
+  }
+
+  export type RoomOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "hotel_id" | "DOA" | "room_number" | "room_category_id" | "booking_id" | "createdat" | "updatedat", ExtArgs["result"]["room"]>
+  export type RoomInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    hotel?: boolean | HotelDefaultArgs<ExtArgs>
+    room_category?: boolean | Room_categoryDefaultArgs<ExtArgs>
+  }
+  export type RoomIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    hotel?: boolean | HotelDefaultArgs<ExtArgs>
+    room_category?: boolean | Room_categoryDefaultArgs<ExtArgs>
+  }
+  export type RoomIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    hotel?: boolean | HotelDefaultArgs<ExtArgs>
+    room_category?: boolean | Room_categoryDefaultArgs<ExtArgs>
+  }
+
+  export type $RoomPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Room"
+    objects: {
+      hotel: Prisma.$HotelPayload<ExtArgs>
+      room_category: Prisma.$Room_categoryPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      hotel_id: number
+      DOA: Date
+      room_number: number
+      room_category_id: number
+      booking_id: number | null
+      createdat: Date
+      updatedat: Date
+    }, ExtArgs["result"]["room"]>
+    composites: {}
+  }
+
+  type RoomGetPayload<S extends boolean | null | undefined | RoomDefaultArgs> = $Result.GetResult<Prisma.$RoomPayload, S>
+
+  type RoomCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<RoomFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: RoomCountAggregateInputType | true
+    }
+
+  export interface RoomDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Room'], meta: { name: 'Room' } }
+    /**
+     * Find zero or one Room that matches the filter.
+     * @param {RoomFindUniqueArgs} args - Arguments to find a Room
+     * @example
+     * // Get one Room
+     * const room = await prisma.room.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends RoomFindUniqueArgs>(args: SelectSubset<T, RoomFindUniqueArgs<ExtArgs>>): Prisma__RoomClient<$Result.GetResult<Prisma.$RoomPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Room that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {RoomFindUniqueOrThrowArgs} args - Arguments to find a Room
+     * @example
+     * // Get one Room
+     * const room = await prisma.room.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends RoomFindUniqueOrThrowArgs>(args: SelectSubset<T, RoomFindUniqueOrThrowArgs<ExtArgs>>): Prisma__RoomClient<$Result.GetResult<Prisma.$RoomPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Room that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RoomFindFirstArgs} args - Arguments to find a Room
+     * @example
+     * // Get one Room
+     * const room = await prisma.room.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends RoomFindFirstArgs>(args?: SelectSubset<T, RoomFindFirstArgs<ExtArgs>>): Prisma__RoomClient<$Result.GetResult<Prisma.$RoomPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Room that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RoomFindFirstOrThrowArgs} args - Arguments to find a Room
+     * @example
+     * // Get one Room
+     * const room = await prisma.room.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends RoomFindFirstOrThrowArgs>(args?: SelectSubset<T, RoomFindFirstOrThrowArgs<ExtArgs>>): Prisma__RoomClient<$Result.GetResult<Prisma.$RoomPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Rooms that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RoomFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Rooms
+     * const rooms = await prisma.room.findMany()
+     * 
+     * // Get first 10 Rooms
+     * const rooms = await prisma.room.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const roomWithIdOnly = await prisma.room.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends RoomFindManyArgs>(args?: SelectSubset<T, RoomFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RoomPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Room.
+     * @param {RoomCreateArgs} args - Arguments to create a Room.
+     * @example
+     * // Create one Room
+     * const Room = await prisma.room.create({
+     *   data: {
+     *     // ... data to create a Room
+     *   }
+     * })
+     * 
+     */
+    create<T extends RoomCreateArgs>(args: SelectSubset<T, RoomCreateArgs<ExtArgs>>): Prisma__RoomClient<$Result.GetResult<Prisma.$RoomPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Rooms.
+     * @param {RoomCreateManyArgs} args - Arguments to create many Rooms.
+     * @example
+     * // Create many Rooms
+     * const room = await prisma.room.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends RoomCreateManyArgs>(args?: SelectSubset<T, RoomCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Rooms and returns the data saved in the database.
+     * @param {RoomCreateManyAndReturnArgs} args - Arguments to create many Rooms.
+     * @example
+     * // Create many Rooms
+     * const room = await prisma.room.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Rooms and only return the `id`
+     * const roomWithIdOnly = await prisma.room.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends RoomCreateManyAndReturnArgs>(args?: SelectSubset<T, RoomCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RoomPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Room.
+     * @param {RoomDeleteArgs} args - Arguments to delete one Room.
+     * @example
+     * // Delete one Room
+     * const Room = await prisma.room.delete({
+     *   where: {
+     *     // ... filter to delete one Room
+     *   }
+     * })
+     * 
+     */
+    delete<T extends RoomDeleteArgs>(args: SelectSubset<T, RoomDeleteArgs<ExtArgs>>): Prisma__RoomClient<$Result.GetResult<Prisma.$RoomPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Room.
+     * @param {RoomUpdateArgs} args - Arguments to update one Room.
+     * @example
+     * // Update one Room
+     * const room = await prisma.room.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends RoomUpdateArgs>(args: SelectSubset<T, RoomUpdateArgs<ExtArgs>>): Prisma__RoomClient<$Result.GetResult<Prisma.$RoomPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Rooms.
+     * @param {RoomDeleteManyArgs} args - Arguments to filter Rooms to delete.
+     * @example
+     * // Delete a few Rooms
+     * const { count } = await prisma.room.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends RoomDeleteManyArgs>(args?: SelectSubset<T, RoomDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Rooms.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RoomUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Rooms
+     * const room = await prisma.room.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends RoomUpdateManyArgs>(args: SelectSubset<T, RoomUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Rooms and returns the data updated in the database.
+     * @param {RoomUpdateManyAndReturnArgs} args - Arguments to update many Rooms.
+     * @example
+     * // Update many Rooms
+     * const room = await prisma.room.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Rooms and only return the `id`
+     * const roomWithIdOnly = await prisma.room.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends RoomUpdateManyAndReturnArgs>(args: SelectSubset<T, RoomUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RoomPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Room.
+     * @param {RoomUpsertArgs} args - Arguments to update or create a Room.
+     * @example
+     * // Update or create a Room
+     * const room = await prisma.room.upsert({
+     *   create: {
+     *     // ... data to create a Room
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Room we want to update
+     *   }
+     * })
+     */
+    upsert<T extends RoomUpsertArgs>(args: SelectSubset<T, RoomUpsertArgs<ExtArgs>>): Prisma__RoomClient<$Result.GetResult<Prisma.$RoomPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Rooms.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RoomCountArgs} args - Arguments to filter Rooms to count.
+     * @example
+     * // Count the number of Rooms
+     * const count = await prisma.room.count({
+     *   where: {
+     *     // ... the filter for the Rooms we want to count
+     *   }
+     * })
+    **/
+    count<T extends RoomCountArgs>(
+      args?: Subset<T, RoomCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], RoomCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Room.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RoomAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends RoomAggregateArgs>(args: Subset<T, RoomAggregateArgs>): Prisma.PrismaPromise<GetRoomAggregateType<T>>
+
+    /**
+     * Group by Room.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RoomGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends RoomGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: RoomGroupByArgs['orderBy'] }
+        : { orderBy?: RoomGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, RoomGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetRoomGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Room model
+   */
+  readonly fields: RoomFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Room.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__RoomClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    hotel<T extends HotelDefaultArgs<ExtArgs> = {}>(args?: Subset<T, HotelDefaultArgs<ExtArgs>>): Prisma__HotelClient<$Result.GetResult<Prisma.$HotelPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    room_category<T extends Room_categoryDefaultArgs<ExtArgs> = {}>(args?: Subset<T, Room_categoryDefaultArgs<ExtArgs>>): Prisma__Room_categoryClient<$Result.GetResult<Prisma.$Room_categoryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Room model
+   */
+  interface RoomFieldRefs {
+    readonly id: FieldRef<"Room", 'Int'>
+    readonly hotel_id: FieldRef<"Room", 'Int'>
+    readonly DOA: FieldRef<"Room", 'DateTime'>
+    readonly room_number: FieldRef<"Room", 'Int'>
+    readonly room_category_id: FieldRef<"Room", 'Int'>
+    readonly booking_id: FieldRef<"Room", 'Int'>
+    readonly createdat: FieldRef<"Room", 'DateTime'>
+    readonly updatedat: FieldRef<"Room", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Room findUnique
+   */
+  export type RoomFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Room
+     */
+    select?: RoomSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Room
+     */
+    omit?: RoomOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RoomInclude<ExtArgs> | null
+    /**
+     * Filter, which Room to fetch.
+     */
+    where: RoomWhereUniqueInput
+  }
+
+  /**
+   * Room findUniqueOrThrow
+   */
+  export type RoomFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Room
+     */
+    select?: RoomSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Room
+     */
+    omit?: RoomOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RoomInclude<ExtArgs> | null
+    /**
+     * Filter, which Room to fetch.
+     */
+    where: RoomWhereUniqueInput
+  }
+
+  /**
+   * Room findFirst
+   */
+  export type RoomFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Room
+     */
+    select?: RoomSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Room
+     */
+    omit?: RoomOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RoomInclude<ExtArgs> | null
+    /**
+     * Filter, which Room to fetch.
+     */
+    where?: RoomWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Rooms to fetch.
+     */
+    orderBy?: RoomOrderByWithRelationInput | RoomOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Rooms.
+     */
+    cursor?: RoomWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Rooms from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Rooms.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Rooms.
+     */
+    distinct?: RoomScalarFieldEnum | RoomScalarFieldEnum[]
+  }
+
+  /**
+   * Room findFirstOrThrow
+   */
+  export type RoomFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Room
+     */
+    select?: RoomSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Room
+     */
+    omit?: RoomOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RoomInclude<ExtArgs> | null
+    /**
+     * Filter, which Room to fetch.
+     */
+    where?: RoomWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Rooms to fetch.
+     */
+    orderBy?: RoomOrderByWithRelationInput | RoomOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Rooms.
+     */
+    cursor?: RoomWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Rooms from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Rooms.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Rooms.
+     */
+    distinct?: RoomScalarFieldEnum | RoomScalarFieldEnum[]
+  }
+
+  /**
+   * Room findMany
+   */
+  export type RoomFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Room
+     */
+    select?: RoomSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Room
+     */
+    omit?: RoomOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RoomInclude<ExtArgs> | null
+    /**
+     * Filter, which Rooms to fetch.
+     */
+    where?: RoomWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Rooms to fetch.
+     */
+    orderBy?: RoomOrderByWithRelationInput | RoomOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Rooms.
+     */
+    cursor?: RoomWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Rooms from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Rooms.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Rooms.
+     */
+    distinct?: RoomScalarFieldEnum | RoomScalarFieldEnum[]
+  }
+
+  /**
+   * Room create
+   */
+  export type RoomCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Room
+     */
+    select?: RoomSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Room
+     */
+    omit?: RoomOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RoomInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Room.
+     */
+    data: XOR<RoomCreateInput, RoomUncheckedCreateInput>
+  }
+
+  /**
+   * Room createMany
+   */
+  export type RoomCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Rooms.
+     */
+    data: RoomCreateManyInput | RoomCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Room createManyAndReturn
+   */
+  export type RoomCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Room
+     */
+    select?: RoomSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Room
+     */
+    omit?: RoomOmit<ExtArgs> | null
+    /**
+     * The data used to create many Rooms.
+     */
+    data: RoomCreateManyInput | RoomCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RoomIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Room update
+   */
+  export type RoomUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Room
+     */
+    select?: RoomSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Room
+     */
+    omit?: RoomOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RoomInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Room.
+     */
+    data: XOR<RoomUpdateInput, RoomUncheckedUpdateInput>
+    /**
+     * Choose, which Room to update.
+     */
+    where: RoomWhereUniqueInput
+  }
+
+  /**
+   * Room updateMany
+   */
+  export type RoomUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Rooms.
+     */
+    data: XOR<RoomUpdateManyMutationInput, RoomUncheckedUpdateManyInput>
+    /**
+     * Filter which Rooms to update
+     */
+    where?: RoomWhereInput
+    /**
+     * Limit how many Rooms to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Room updateManyAndReturn
+   */
+  export type RoomUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Room
+     */
+    select?: RoomSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Room
+     */
+    omit?: RoomOmit<ExtArgs> | null
+    /**
+     * The data used to update Rooms.
+     */
+    data: XOR<RoomUpdateManyMutationInput, RoomUncheckedUpdateManyInput>
+    /**
+     * Filter which Rooms to update
+     */
+    where?: RoomWhereInput
+    /**
+     * Limit how many Rooms to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RoomIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Room upsert
+   */
+  export type RoomUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Room
+     */
+    select?: RoomSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Room
+     */
+    omit?: RoomOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RoomInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Room to update in case it exists.
+     */
+    where: RoomWhereUniqueInput
+    /**
+     * In case the Room found by the `where` argument doesn't exist, create a new Room with this data.
+     */
+    create: XOR<RoomCreateInput, RoomUncheckedCreateInput>
+    /**
+     * In case the Room was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<RoomUpdateInput, RoomUncheckedUpdateInput>
+  }
+
+  /**
+   * Room delete
+   */
+  export type RoomDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Room
+     */
+    select?: RoomSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Room
+     */
+    omit?: RoomOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RoomInclude<ExtArgs> | null
+    /**
+     * Filter which Room to delete.
+     */
+    where: RoomWhereUniqueInput
+  }
+
+  /**
+   * Room deleteMany
+   */
+  export type RoomDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Rooms to delete
+     */
+    where?: RoomWhereInput
+    /**
+     * Limit how many Rooms to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Room without action
+   */
+  export type RoomDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Room
+     */
+    select?: RoomSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Room
+     */
+    omit?: RoomOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RoomInclude<ExtArgs> | null
   }
 
 
@@ -2003,6 +4683,32 @@ export namespace Prisma {
   export type HotelScalarFieldEnum = (typeof HotelScalarFieldEnum)[keyof typeof HotelScalarFieldEnum]
 
 
+  export const Room_categoryScalarFieldEnum: {
+    id: 'id',
+    hotel_id: 'hotel_id',
+    room_type: 'room_type',
+    price: 'price',
+    createdat: 'createdat',
+    updatedat: 'updatedat'
+  };
+
+  export type Room_categoryScalarFieldEnum = (typeof Room_categoryScalarFieldEnum)[keyof typeof Room_categoryScalarFieldEnum]
+
+
+  export const RoomScalarFieldEnum: {
+    id: 'id',
+    hotel_id: 'hotel_id',
+    DOA: 'DOA',
+    room_number: 'room_number',
+    room_category_id: 'room_category_id',
+    booking_id: 'booking_id',
+    createdat: 'createdat',
+    updatedat: 'updatedat'
+  };
+
+  export type RoomScalarFieldEnum = (typeof RoomScalarFieldEnum)[keyof typeof RoomScalarFieldEnum]
+
+
   export const SortOrder: {
     asc: 'asc',
     desc: 'desc'
@@ -2017,6 +4723,14 @@ export namespace Prisma {
   };
 
   export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
+
+
+  export const NullsOrder: {
+    first: 'first',
+    last: 'last'
+  };
+
+  export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
 
 
   /**
@@ -2078,6 +4792,20 @@ export namespace Prisma {
    */
   export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
     
+
+
+  /**
+   * Reference to a field of type 'roomtype'
+   */
+  export type EnumroomtypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'roomtype'>
+    
+
+
+  /**
+   * Reference to a field of type 'roomtype[]'
+   */
+  export type ListEnumroomtypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'roomtype[]'>
+    
   /**
    * Deep Input Types
    */
@@ -2095,6 +4823,8 @@ export namespace Prisma {
     address?: StringFilter<"Hotel"> | string
     rating?: FloatFilter<"Hotel"> | number
     ratingCount?: IntFilter<"Hotel"> | number
+    room_categories?: Room_categoryListRelationFilter
+    rooms?: RoomListRelationFilter
   }
 
   export type HotelOrderByWithRelationInput = {
@@ -2106,6 +4836,8 @@ export namespace Prisma {
     address?: SortOrder
     rating?: SortOrder
     ratingCount?: SortOrder
+    room_categories?: Room_categoryOrderByRelationAggregateInput
+    rooms?: RoomOrderByRelationAggregateInput
   }
 
   export type HotelWhereUniqueInput = Prisma.AtLeast<{
@@ -2120,6 +4852,8 @@ export namespace Prisma {
     address?: StringFilter<"Hotel"> | string
     rating?: FloatFilter<"Hotel"> | number
     ratingCount?: IntFilter<"Hotel"> | number
+    room_categories?: Room_categoryListRelationFilter
+    rooms?: RoomListRelationFilter
   }, "id">
 
   export type HotelOrderByWithAggregationInput = {
@@ -2152,6 +4886,146 @@ export namespace Prisma {
     ratingCount?: IntWithAggregatesFilter<"Hotel"> | number
   }
 
+  export type Room_categoryWhereInput = {
+    AND?: Room_categoryWhereInput | Room_categoryWhereInput[]
+    OR?: Room_categoryWhereInput[]
+    NOT?: Room_categoryWhereInput | Room_categoryWhereInput[]
+    id?: IntFilter<"Room_category"> | number
+    hotel_id?: IntFilter<"Room_category"> | number
+    room_type?: EnumroomtypeFilter<"Room_category"> | $Enums.roomtype
+    price?: IntFilter<"Room_category"> | number
+    createdat?: DateTimeFilter<"Room_category"> | Date | string
+    updatedat?: DateTimeFilter<"Room_category"> | Date | string
+    hotel?: XOR<HotelScalarRelationFilter, HotelWhereInput>
+    rooms?: RoomListRelationFilter
+  }
+
+  export type Room_categoryOrderByWithRelationInput = {
+    id?: SortOrder
+    hotel_id?: SortOrder
+    room_type?: SortOrder
+    price?: SortOrder
+    createdat?: SortOrder
+    updatedat?: SortOrder
+    hotel?: HotelOrderByWithRelationInput
+    rooms?: RoomOrderByRelationAggregateInput
+  }
+
+  export type Room_categoryWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    AND?: Room_categoryWhereInput | Room_categoryWhereInput[]
+    OR?: Room_categoryWhereInput[]
+    NOT?: Room_categoryWhereInput | Room_categoryWhereInput[]
+    hotel_id?: IntFilter<"Room_category"> | number
+    room_type?: EnumroomtypeFilter<"Room_category"> | $Enums.roomtype
+    price?: IntFilter<"Room_category"> | number
+    createdat?: DateTimeFilter<"Room_category"> | Date | string
+    updatedat?: DateTimeFilter<"Room_category"> | Date | string
+    hotel?: XOR<HotelScalarRelationFilter, HotelWhereInput>
+    rooms?: RoomListRelationFilter
+  }, "id">
+
+  export type Room_categoryOrderByWithAggregationInput = {
+    id?: SortOrder
+    hotel_id?: SortOrder
+    room_type?: SortOrder
+    price?: SortOrder
+    createdat?: SortOrder
+    updatedat?: SortOrder
+    _count?: Room_categoryCountOrderByAggregateInput
+    _avg?: Room_categoryAvgOrderByAggregateInput
+    _max?: Room_categoryMaxOrderByAggregateInput
+    _min?: Room_categoryMinOrderByAggregateInput
+    _sum?: Room_categorySumOrderByAggregateInput
+  }
+
+  export type Room_categoryScalarWhereWithAggregatesInput = {
+    AND?: Room_categoryScalarWhereWithAggregatesInput | Room_categoryScalarWhereWithAggregatesInput[]
+    OR?: Room_categoryScalarWhereWithAggregatesInput[]
+    NOT?: Room_categoryScalarWhereWithAggregatesInput | Room_categoryScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"Room_category"> | number
+    hotel_id?: IntWithAggregatesFilter<"Room_category"> | number
+    room_type?: EnumroomtypeWithAggregatesFilter<"Room_category"> | $Enums.roomtype
+    price?: IntWithAggregatesFilter<"Room_category"> | number
+    createdat?: DateTimeWithAggregatesFilter<"Room_category"> | Date | string
+    updatedat?: DateTimeWithAggregatesFilter<"Room_category"> | Date | string
+  }
+
+  export type RoomWhereInput = {
+    AND?: RoomWhereInput | RoomWhereInput[]
+    OR?: RoomWhereInput[]
+    NOT?: RoomWhereInput | RoomWhereInput[]
+    id?: IntFilter<"Room"> | number
+    hotel_id?: IntFilter<"Room"> | number
+    DOA?: DateTimeFilter<"Room"> | Date | string
+    room_number?: IntFilter<"Room"> | number
+    room_category_id?: IntFilter<"Room"> | number
+    booking_id?: IntNullableFilter<"Room"> | number | null
+    createdat?: DateTimeFilter<"Room"> | Date | string
+    updatedat?: DateTimeFilter<"Room"> | Date | string
+    hotel?: XOR<HotelScalarRelationFilter, HotelWhereInput>
+    room_category?: XOR<Room_categoryScalarRelationFilter, Room_categoryWhereInput>
+  }
+
+  export type RoomOrderByWithRelationInput = {
+    id?: SortOrder
+    hotel_id?: SortOrder
+    DOA?: SortOrder
+    room_number?: SortOrder
+    room_category_id?: SortOrder
+    booking_id?: SortOrderInput | SortOrder
+    createdat?: SortOrder
+    updatedat?: SortOrder
+    hotel?: HotelOrderByWithRelationInput
+    room_category?: Room_categoryOrderByWithRelationInput
+  }
+
+  export type RoomWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    AND?: RoomWhereInput | RoomWhereInput[]
+    OR?: RoomWhereInput[]
+    NOT?: RoomWhereInput | RoomWhereInput[]
+    hotel_id?: IntFilter<"Room"> | number
+    DOA?: DateTimeFilter<"Room"> | Date | string
+    room_number?: IntFilter<"Room"> | number
+    room_category_id?: IntFilter<"Room"> | number
+    booking_id?: IntNullableFilter<"Room"> | number | null
+    createdat?: DateTimeFilter<"Room"> | Date | string
+    updatedat?: DateTimeFilter<"Room"> | Date | string
+    hotel?: XOR<HotelScalarRelationFilter, HotelWhereInput>
+    room_category?: XOR<Room_categoryScalarRelationFilter, Room_categoryWhereInput>
+  }, "id">
+
+  export type RoomOrderByWithAggregationInput = {
+    id?: SortOrder
+    hotel_id?: SortOrder
+    DOA?: SortOrder
+    room_number?: SortOrder
+    room_category_id?: SortOrder
+    booking_id?: SortOrderInput | SortOrder
+    createdat?: SortOrder
+    updatedat?: SortOrder
+    _count?: RoomCountOrderByAggregateInput
+    _avg?: RoomAvgOrderByAggregateInput
+    _max?: RoomMaxOrderByAggregateInput
+    _min?: RoomMinOrderByAggregateInput
+    _sum?: RoomSumOrderByAggregateInput
+  }
+
+  export type RoomScalarWhereWithAggregatesInput = {
+    AND?: RoomScalarWhereWithAggregatesInput | RoomScalarWhereWithAggregatesInput[]
+    OR?: RoomScalarWhereWithAggregatesInput[]
+    NOT?: RoomScalarWhereWithAggregatesInput | RoomScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"Room"> | number
+    hotel_id?: IntWithAggregatesFilter<"Room"> | number
+    DOA?: DateTimeWithAggregatesFilter<"Room"> | Date | string
+    room_number?: IntWithAggregatesFilter<"Room"> | number
+    room_category_id?: IntWithAggregatesFilter<"Room"> | number
+    booking_id?: IntNullableWithAggregatesFilter<"Room"> | number | null
+    createdat?: DateTimeWithAggregatesFilter<"Room"> | Date | string
+    updatedat?: DateTimeWithAggregatesFilter<"Room"> | Date | string
+  }
+
   export type HotelCreateInput = {
     name: string
     description: string
@@ -2160,6 +5034,8 @@ export namespace Prisma {
     address: string
     rating: number
     ratingCount: number
+    room_categories?: Room_categoryCreateNestedManyWithoutHotelInput
+    rooms?: RoomCreateNestedManyWithoutHotelInput
   }
 
   export type HotelUncheckedCreateInput = {
@@ -2171,6 +5047,8 @@ export namespace Prisma {
     address: string
     rating: number
     ratingCount: number
+    room_categories?: Room_categoryUncheckedCreateNestedManyWithoutHotelInput
+    rooms?: RoomUncheckedCreateNestedManyWithoutHotelInput
   }
 
   export type HotelUpdateInput = {
@@ -2181,6 +5059,8 @@ export namespace Prisma {
     address?: StringFieldUpdateOperationsInput | string
     rating?: FloatFieldUpdateOperationsInput | number
     ratingCount?: IntFieldUpdateOperationsInput | number
+    room_categories?: Room_categoryUpdateManyWithoutHotelNestedInput
+    rooms?: RoomUpdateManyWithoutHotelNestedInput
   }
 
   export type HotelUncheckedUpdateInput = {
@@ -2192,6 +5072,8 @@ export namespace Prisma {
     address?: StringFieldUpdateOperationsInput | string
     rating?: FloatFieldUpdateOperationsInput | number
     ratingCount?: IntFieldUpdateOperationsInput | number
+    room_categories?: Room_categoryUncheckedUpdateManyWithoutHotelNestedInput
+    rooms?: RoomUncheckedUpdateManyWithoutHotelNestedInput
   }
 
   export type HotelCreateManyInput = {
@@ -2224,6 +5106,141 @@ export namespace Prisma {
     address?: StringFieldUpdateOperationsInput | string
     rating?: FloatFieldUpdateOperationsInput | number
     ratingCount?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type Room_categoryCreateInput = {
+    room_type: $Enums.roomtype
+    price: number
+    createdat?: Date | string
+    updatedat?: Date | string
+    hotel: HotelCreateNestedOneWithoutRoom_categoriesInput
+    rooms?: RoomCreateNestedManyWithoutRoom_categoryInput
+  }
+
+  export type Room_categoryUncheckedCreateInput = {
+    id?: number
+    hotel_id: number
+    room_type: $Enums.roomtype
+    price: number
+    createdat?: Date | string
+    updatedat?: Date | string
+    rooms?: RoomUncheckedCreateNestedManyWithoutRoom_categoryInput
+  }
+
+  export type Room_categoryUpdateInput = {
+    room_type?: EnumroomtypeFieldUpdateOperationsInput | $Enums.roomtype
+    price?: IntFieldUpdateOperationsInput | number
+    createdat?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedat?: DateTimeFieldUpdateOperationsInput | Date | string
+    hotel?: HotelUpdateOneRequiredWithoutRoom_categoriesNestedInput
+    rooms?: RoomUpdateManyWithoutRoom_categoryNestedInput
+  }
+
+  export type Room_categoryUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    hotel_id?: IntFieldUpdateOperationsInput | number
+    room_type?: EnumroomtypeFieldUpdateOperationsInput | $Enums.roomtype
+    price?: IntFieldUpdateOperationsInput | number
+    createdat?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedat?: DateTimeFieldUpdateOperationsInput | Date | string
+    rooms?: RoomUncheckedUpdateManyWithoutRoom_categoryNestedInput
+  }
+
+  export type Room_categoryCreateManyInput = {
+    id?: number
+    hotel_id: number
+    room_type: $Enums.roomtype
+    price: number
+    createdat?: Date | string
+    updatedat?: Date | string
+  }
+
+  export type Room_categoryUpdateManyMutationInput = {
+    room_type?: EnumroomtypeFieldUpdateOperationsInput | $Enums.roomtype
+    price?: IntFieldUpdateOperationsInput | number
+    createdat?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedat?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type Room_categoryUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    hotel_id?: IntFieldUpdateOperationsInput | number
+    room_type?: EnumroomtypeFieldUpdateOperationsInput | $Enums.roomtype
+    price?: IntFieldUpdateOperationsInput | number
+    createdat?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedat?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RoomCreateInput = {
+    DOA: Date | string
+    room_number: number
+    booking_id?: number | null
+    createdat?: Date | string
+    updatedat?: Date | string
+    hotel: HotelCreateNestedOneWithoutRoomsInput
+    room_category: Room_categoryCreateNestedOneWithoutRoomsInput
+  }
+
+  export type RoomUncheckedCreateInput = {
+    id?: number
+    hotel_id: number
+    DOA: Date | string
+    room_number: number
+    room_category_id: number
+    booking_id?: number | null
+    createdat?: Date | string
+    updatedat?: Date | string
+  }
+
+  export type RoomUpdateInput = {
+    DOA?: DateTimeFieldUpdateOperationsInput | Date | string
+    room_number?: IntFieldUpdateOperationsInput | number
+    booking_id?: NullableIntFieldUpdateOperationsInput | number | null
+    createdat?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedat?: DateTimeFieldUpdateOperationsInput | Date | string
+    hotel?: HotelUpdateOneRequiredWithoutRoomsNestedInput
+    room_category?: Room_categoryUpdateOneRequiredWithoutRoomsNestedInput
+  }
+
+  export type RoomUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    hotel_id?: IntFieldUpdateOperationsInput | number
+    DOA?: DateTimeFieldUpdateOperationsInput | Date | string
+    room_number?: IntFieldUpdateOperationsInput | number
+    room_category_id?: IntFieldUpdateOperationsInput | number
+    booking_id?: NullableIntFieldUpdateOperationsInput | number | null
+    createdat?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedat?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RoomCreateManyInput = {
+    id?: number
+    hotel_id: number
+    DOA: Date | string
+    room_number: number
+    room_category_id: number
+    booking_id?: number | null
+    createdat?: Date | string
+    updatedat?: Date | string
+  }
+
+  export type RoomUpdateManyMutationInput = {
+    DOA?: DateTimeFieldUpdateOperationsInput | Date | string
+    room_number?: IntFieldUpdateOperationsInput | number
+    booking_id?: NullableIntFieldUpdateOperationsInput | number | null
+    createdat?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedat?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RoomUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    hotel_id?: IntFieldUpdateOperationsInput | number
+    DOA?: DateTimeFieldUpdateOperationsInput | Date | string
+    room_number?: IntFieldUpdateOperationsInput | number
+    room_category_id?: IntFieldUpdateOperationsInput | number
+    booking_id?: NullableIntFieldUpdateOperationsInput | number | null
+    createdat?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedat?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type IntFilter<$PrismaModel = never> = {
@@ -2272,6 +5289,26 @@ export namespace Prisma {
     gt?: number | FloatFieldRefInput<$PrismaModel>
     gte?: number | FloatFieldRefInput<$PrismaModel>
     not?: NestedFloatFilter<$PrismaModel> | number
+  }
+
+  export type Room_categoryListRelationFilter = {
+    every?: Room_categoryWhereInput
+    some?: Room_categoryWhereInput
+    none?: Room_categoryWhereInput
+  }
+
+  export type RoomListRelationFilter = {
+    every?: RoomWhereInput
+    some?: RoomWhereInput
+    none?: RoomWhereInput
+  }
+
+  export type Room_categoryOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type RoomOrderByRelationAggregateInput = {
+    _count?: SortOrder
   }
 
   export type HotelCountOrderByAggregateInput = {
@@ -2383,6 +5420,181 @@ export namespace Prisma {
     _max?: NestedFloatFilter<$PrismaModel>
   }
 
+  export type EnumroomtypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.roomtype | EnumroomtypeFieldRefInput<$PrismaModel>
+    in?: $Enums.roomtype[] | ListEnumroomtypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.roomtype[] | ListEnumroomtypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumroomtypeFilter<$PrismaModel> | $Enums.roomtype
+  }
+
+  export type HotelScalarRelationFilter = {
+    is?: HotelWhereInput
+    isNot?: HotelWhereInput
+  }
+
+  export type Room_categoryCountOrderByAggregateInput = {
+    id?: SortOrder
+    hotel_id?: SortOrder
+    room_type?: SortOrder
+    price?: SortOrder
+    createdat?: SortOrder
+    updatedat?: SortOrder
+  }
+
+  export type Room_categoryAvgOrderByAggregateInput = {
+    id?: SortOrder
+    hotel_id?: SortOrder
+    price?: SortOrder
+  }
+
+  export type Room_categoryMaxOrderByAggregateInput = {
+    id?: SortOrder
+    hotel_id?: SortOrder
+    room_type?: SortOrder
+    price?: SortOrder
+    createdat?: SortOrder
+    updatedat?: SortOrder
+  }
+
+  export type Room_categoryMinOrderByAggregateInput = {
+    id?: SortOrder
+    hotel_id?: SortOrder
+    room_type?: SortOrder
+    price?: SortOrder
+    createdat?: SortOrder
+    updatedat?: SortOrder
+  }
+
+  export type Room_categorySumOrderByAggregateInput = {
+    id?: SortOrder
+    hotel_id?: SortOrder
+    price?: SortOrder
+  }
+
+  export type EnumroomtypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.roomtype | EnumroomtypeFieldRefInput<$PrismaModel>
+    in?: $Enums.roomtype[] | ListEnumroomtypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.roomtype[] | ListEnumroomtypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumroomtypeWithAggregatesFilter<$PrismaModel> | $Enums.roomtype
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumroomtypeFilter<$PrismaModel>
+    _max?: NestedEnumroomtypeFilter<$PrismaModel>
+  }
+
+  export type IntNullableFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableFilter<$PrismaModel> | number | null
+  }
+
+  export type Room_categoryScalarRelationFilter = {
+    is?: Room_categoryWhereInput
+    isNot?: Room_categoryWhereInput
+  }
+
+  export type SortOrderInput = {
+    sort: SortOrder
+    nulls?: NullsOrder
+  }
+
+  export type RoomCountOrderByAggregateInput = {
+    id?: SortOrder
+    hotel_id?: SortOrder
+    DOA?: SortOrder
+    room_number?: SortOrder
+    room_category_id?: SortOrder
+    booking_id?: SortOrder
+    createdat?: SortOrder
+    updatedat?: SortOrder
+  }
+
+  export type RoomAvgOrderByAggregateInput = {
+    id?: SortOrder
+    hotel_id?: SortOrder
+    room_number?: SortOrder
+    room_category_id?: SortOrder
+    booking_id?: SortOrder
+  }
+
+  export type RoomMaxOrderByAggregateInput = {
+    id?: SortOrder
+    hotel_id?: SortOrder
+    DOA?: SortOrder
+    room_number?: SortOrder
+    room_category_id?: SortOrder
+    booking_id?: SortOrder
+    createdat?: SortOrder
+    updatedat?: SortOrder
+  }
+
+  export type RoomMinOrderByAggregateInput = {
+    id?: SortOrder
+    hotel_id?: SortOrder
+    DOA?: SortOrder
+    room_number?: SortOrder
+    room_category_id?: SortOrder
+    booking_id?: SortOrder
+    createdat?: SortOrder
+    updatedat?: SortOrder
+  }
+
+  export type RoomSumOrderByAggregateInput = {
+    id?: SortOrder
+    hotel_id?: SortOrder
+    room_number?: SortOrder
+    room_category_id?: SortOrder
+    booking_id?: SortOrder
+  }
+
+  export type IntNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableWithAggregatesFilter<$PrismaModel> | number | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedFloatNullableFilter<$PrismaModel>
+    _sum?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedIntNullableFilter<$PrismaModel>
+    _max?: NestedIntNullableFilter<$PrismaModel>
+  }
+
+  export type Room_categoryCreateNestedManyWithoutHotelInput = {
+    create?: XOR<Room_categoryCreateWithoutHotelInput, Room_categoryUncheckedCreateWithoutHotelInput> | Room_categoryCreateWithoutHotelInput[] | Room_categoryUncheckedCreateWithoutHotelInput[]
+    connectOrCreate?: Room_categoryCreateOrConnectWithoutHotelInput | Room_categoryCreateOrConnectWithoutHotelInput[]
+    createMany?: Room_categoryCreateManyHotelInputEnvelope
+    connect?: Room_categoryWhereUniqueInput | Room_categoryWhereUniqueInput[]
+  }
+
+  export type RoomCreateNestedManyWithoutHotelInput = {
+    create?: XOR<RoomCreateWithoutHotelInput, RoomUncheckedCreateWithoutHotelInput> | RoomCreateWithoutHotelInput[] | RoomUncheckedCreateWithoutHotelInput[]
+    connectOrCreate?: RoomCreateOrConnectWithoutHotelInput | RoomCreateOrConnectWithoutHotelInput[]
+    createMany?: RoomCreateManyHotelInputEnvelope
+    connect?: RoomWhereUniqueInput | RoomWhereUniqueInput[]
+  }
+
+  export type Room_categoryUncheckedCreateNestedManyWithoutHotelInput = {
+    create?: XOR<Room_categoryCreateWithoutHotelInput, Room_categoryUncheckedCreateWithoutHotelInput> | Room_categoryCreateWithoutHotelInput[] | Room_categoryUncheckedCreateWithoutHotelInput[]
+    connectOrCreate?: Room_categoryCreateOrConnectWithoutHotelInput | Room_categoryCreateOrConnectWithoutHotelInput[]
+    createMany?: Room_categoryCreateManyHotelInputEnvelope
+    connect?: Room_categoryWhereUniqueInput | Room_categoryWhereUniqueInput[]
+  }
+
+  export type RoomUncheckedCreateNestedManyWithoutHotelInput = {
+    create?: XOR<RoomCreateWithoutHotelInput, RoomUncheckedCreateWithoutHotelInput> | RoomCreateWithoutHotelInput[] | RoomUncheckedCreateWithoutHotelInput[]
+    connectOrCreate?: RoomCreateOrConnectWithoutHotelInput | RoomCreateOrConnectWithoutHotelInput[]
+    createMany?: RoomCreateManyHotelInputEnvelope
+    connect?: RoomWhereUniqueInput | RoomWhereUniqueInput[]
+  }
+
   export type StringFieldUpdateOperationsInput = {
     set?: string
   }
@@ -2405,6 +5617,158 @@ export namespace Prisma {
     decrement?: number
     multiply?: number
     divide?: number
+  }
+
+  export type Room_categoryUpdateManyWithoutHotelNestedInput = {
+    create?: XOR<Room_categoryCreateWithoutHotelInput, Room_categoryUncheckedCreateWithoutHotelInput> | Room_categoryCreateWithoutHotelInput[] | Room_categoryUncheckedCreateWithoutHotelInput[]
+    connectOrCreate?: Room_categoryCreateOrConnectWithoutHotelInput | Room_categoryCreateOrConnectWithoutHotelInput[]
+    upsert?: Room_categoryUpsertWithWhereUniqueWithoutHotelInput | Room_categoryUpsertWithWhereUniqueWithoutHotelInput[]
+    createMany?: Room_categoryCreateManyHotelInputEnvelope
+    set?: Room_categoryWhereUniqueInput | Room_categoryWhereUniqueInput[]
+    disconnect?: Room_categoryWhereUniqueInput | Room_categoryWhereUniqueInput[]
+    delete?: Room_categoryWhereUniqueInput | Room_categoryWhereUniqueInput[]
+    connect?: Room_categoryWhereUniqueInput | Room_categoryWhereUniqueInput[]
+    update?: Room_categoryUpdateWithWhereUniqueWithoutHotelInput | Room_categoryUpdateWithWhereUniqueWithoutHotelInput[]
+    updateMany?: Room_categoryUpdateManyWithWhereWithoutHotelInput | Room_categoryUpdateManyWithWhereWithoutHotelInput[]
+    deleteMany?: Room_categoryScalarWhereInput | Room_categoryScalarWhereInput[]
+  }
+
+  export type RoomUpdateManyWithoutHotelNestedInput = {
+    create?: XOR<RoomCreateWithoutHotelInput, RoomUncheckedCreateWithoutHotelInput> | RoomCreateWithoutHotelInput[] | RoomUncheckedCreateWithoutHotelInput[]
+    connectOrCreate?: RoomCreateOrConnectWithoutHotelInput | RoomCreateOrConnectWithoutHotelInput[]
+    upsert?: RoomUpsertWithWhereUniqueWithoutHotelInput | RoomUpsertWithWhereUniqueWithoutHotelInput[]
+    createMany?: RoomCreateManyHotelInputEnvelope
+    set?: RoomWhereUniqueInput | RoomWhereUniqueInput[]
+    disconnect?: RoomWhereUniqueInput | RoomWhereUniqueInput[]
+    delete?: RoomWhereUniqueInput | RoomWhereUniqueInput[]
+    connect?: RoomWhereUniqueInput | RoomWhereUniqueInput[]
+    update?: RoomUpdateWithWhereUniqueWithoutHotelInput | RoomUpdateWithWhereUniqueWithoutHotelInput[]
+    updateMany?: RoomUpdateManyWithWhereWithoutHotelInput | RoomUpdateManyWithWhereWithoutHotelInput[]
+    deleteMany?: RoomScalarWhereInput | RoomScalarWhereInput[]
+  }
+
+  export type Room_categoryUncheckedUpdateManyWithoutHotelNestedInput = {
+    create?: XOR<Room_categoryCreateWithoutHotelInput, Room_categoryUncheckedCreateWithoutHotelInput> | Room_categoryCreateWithoutHotelInput[] | Room_categoryUncheckedCreateWithoutHotelInput[]
+    connectOrCreate?: Room_categoryCreateOrConnectWithoutHotelInput | Room_categoryCreateOrConnectWithoutHotelInput[]
+    upsert?: Room_categoryUpsertWithWhereUniqueWithoutHotelInput | Room_categoryUpsertWithWhereUniqueWithoutHotelInput[]
+    createMany?: Room_categoryCreateManyHotelInputEnvelope
+    set?: Room_categoryWhereUniqueInput | Room_categoryWhereUniqueInput[]
+    disconnect?: Room_categoryWhereUniqueInput | Room_categoryWhereUniqueInput[]
+    delete?: Room_categoryWhereUniqueInput | Room_categoryWhereUniqueInput[]
+    connect?: Room_categoryWhereUniqueInput | Room_categoryWhereUniqueInput[]
+    update?: Room_categoryUpdateWithWhereUniqueWithoutHotelInput | Room_categoryUpdateWithWhereUniqueWithoutHotelInput[]
+    updateMany?: Room_categoryUpdateManyWithWhereWithoutHotelInput | Room_categoryUpdateManyWithWhereWithoutHotelInput[]
+    deleteMany?: Room_categoryScalarWhereInput | Room_categoryScalarWhereInput[]
+  }
+
+  export type RoomUncheckedUpdateManyWithoutHotelNestedInput = {
+    create?: XOR<RoomCreateWithoutHotelInput, RoomUncheckedCreateWithoutHotelInput> | RoomCreateWithoutHotelInput[] | RoomUncheckedCreateWithoutHotelInput[]
+    connectOrCreate?: RoomCreateOrConnectWithoutHotelInput | RoomCreateOrConnectWithoutHotelInput[]
+    upsert?: RoomUpsertWithWhereUniqueWithoutHotelInput | RoomUpsertWithWhereUniqueWithoutHotelInput[]
+    createMany?: RoomCreateManyHotelInputEnvelope
+    set?: RoomWhereUniqueInput | RoomWhereUniqueInput[]
+    disconnect?: RoomWhereUniqueInput | RoomWhereUniqueInput[]
+    delete?: RoomWhereUniqueInput | RoomWhereUniqueInput[]
+    connect?: RoomWhereUniqueInput | RoomWhereUniqueInput[]
+    update?: RoomUpdateWithWhereUniqueWithoutHotelInput | RoomUpdateWithWhereUniqueWithoutHotelInput[]
+    updateMany?: RoomUpdateManyWithWhereWithoutHotelInput | RoomUpdateManyWithWhereWithoutHotelInput[]
+    deleteMany?: RoomScalarWhereInput | RoomScalarWhereInput[]
+  }
+
+  export type HotelCreateNestedOneWithoutRoom_categoriesInput = {
+    create?: XOR<HotelCreateWithoutRoom_categoriesInput, HotelUncheckedCreateWithoutRoom_categoriesInput>
+    connectOrCreate?: HotelCreateOrConnectWithoutRoom_categoriesInput
+    connect?: HotelWhereUniqueInput
+  }
+
+  export type RoomCreateNestedManyWithoutRoom_categoryInput = {
+    create?: XOR<RoomCreateWithoutRoom_categoryInput, RoomUncheckedCreateWithoutRoom_categoryInput> | RoomCreateWithoutRoom_categoryInput[] | RoomUncheckedCreateWithoutRoom_categoryInput[]
+    connectOrCreate?: RoomCreateOrConnectWithoutRoom_categoryInput | RoomCreateOrConnectWithoutRoom_categoryInput[]
+    createMany?: RoomCreateManyRoom_categoryInputEnvelope
+    connect?: RoomWhereUniqueInput | RoomWhereUniqueInput[]
+  }
+
+  export type RoomUncheckedCreateNestedManyWithoutRoom_categoryInput = {
+    create?: XOR<RoomCreateWithoutRoom_categoryInput, RoomUncheckedCreateWithoutRoom_categoryInput> | RoomCreateWithoutRoom_categoryInput[] | RoomUncheckedCreateWithoutRoom_categoryInput[]
+    connectOrCreate?: RoomCreateOrConnectWithoutRoom_categoryInput | RoomCreateOrConnectWithoutRoom_categoryInput[]
+    createMany?: RoomCreateManyRoom_categoryInputEnvelope
+    connect?: RoomWhereUniqueInput | RoomWhereUniqueInput[]
+  }
+
+  export type EnumroomtypeFieldUpdateOperationsInput = {
+    set?: $Enums.roomtype
+  }
+
+  export type HotelUpdateOneRequiredWithoutRoom_categoriesNestedInput = {
+    create?: XOR<HotelCreateWithoutRoom_categoriesInput, HotelUncheckedCreateWithoutRoom_categoriesInput>
+    connectOrCreate?: HotelCreateOrConnectWithoutRoom_categoriesInput
+    upsert?: HotelUpsertWithoutRoom_categoriesInput
+    connect?: HotelWhereUniqueInput
+    update?: XOR<XOR<HotelUpdateToOneWithWhereWithoutRoom_categoriesInput, HotelUpdateWithoutRoom_categoriesInput>, HotelUncheckedUpdateWithoutRoom_categoriesInput>
+  }
+
+  export type RoomUpdateManyWithoutRoom_categoryNestedInput = {
+    create?: XOR<RoomCreateWithoutRoom_categoryInput, RoomUncheckedCreateWithoutRoom_categoryInput> | RoomCreateWithoutRoom_categoryInput[] | RoomUncheckedCreateWithoutRoom_categoryInput[]
+    connectOrCreate?: RoomCreateOrConnectWithoutRoom_categoryInput | RoomCreateOrConnectWithoutRoom_categoryInput[]
+    upsert?: RoomUpsertWithWhereUniqueWithoutRoom_categoryInput | RoomUpsertWithWhereUniqueWithoutRoom_categoryInput[]
+    createMany?: RoomCreateManyRoom_categoryInputEnvelope
+    set?: RoomWhereUniqueInput | RoomWhereUniqueInput[]
+    disconnect?: RoomWhereUniqueInput | RoomWhereUniqueInput[]
+    delete?: RoomWhereUniqueInput | RoomWhereUniqueInput[]
+    connect?: RoomWhereUniqueInput | RoomWhereUniqueInput[]
+    update?: RoomUpdateWithWhereUniqueWithoutRoom_categoryInput | RoomUpdateWithWhereUniqueWithoutRoom_categoryInput[]
+    updateMany?: RoomUpdateManyWithWhereWithoutRoom_categoryInput | RoomUpdateManyWithWhereWithoutRoom_categoryInput[]
+    deleteMany?: RoomScalarWhereInput | RoomScalarWhereInput[]
+  }
+
+  export type RoomUncheckedUpdateManyWithoutRoom_categoryNestedInput = {
+    create?: XOR<RoomCreateWithoutRoom_categoryInput, RoomUncheckedCreateWithoutRoom_categoryInput> | RoomCreateWithoutRoom_categoryInput[] | RoomUncheckedCreateWithoutRoom_categoryInput[]
+    connectOrCreate?: RoomCreateOrConnectWithoutRoom_categoryInput | RoomCreateOrConnectWithoutRoom_categoryInput[]
+    upsert?: RoomUpsertWithWhereUniqueWithoutRoom_categoryInput | RoomUpsertWithWhereUniqueWithoutRoom_categoryInput[]
+    createMany?: RoomCreateManyRoom_categoryInputEnvelope
+    set?: RoomWhereUniqueInput | RoomWhereUniqueInput[]
+    disconnect?: RoomWhereUniqueInput | RoomWhereUniqueInput[]
+    delete?: RoomWhereUniqueInput | RoomWhereUniqueInput[]
+    connect?: RoomWhereUniqueInput | RoomWhereUniqueInput[]
+    update?: RoomUpdateWithWhereUniqueWithoutRoom_categoryInput | RoomUpdateWithWhereUniqueWithoutRoom_categoryInput[]
+    updateMany?: RoomUpdateManyWithWhereWithoutRoom_categoryInput | RoomUpdateManyWithWhereWithoutRoom_categoryInput[]
+    deleteMany?: RoomScalarWhereInput | RoomScalarWhereInput[]
+  }
+
+  export type HotelCreateNestedOneWithoutRoomsInput = {
+    create?: XOR<HotelCreateWithoutRoomsInput, HotelUncheckedCreateWithoutRoomsInput>
+    connectOrCreate?: HotelCreateOrConnectWithoutRoomsInput
+    connect?: HotelWhereUniqueInput
+  }
+
+  export type Room_categoryCreateNestedOneWithoutRoomsInput = {
+    create?: XOR<Room_categoryCreateWithoutRoomsInput, Room_categoryUncheckedCreateWithoutRoomsInput>
+    connectOrCreate?: Room_categoryCreateOrConnectWithoutRoomsInput
+    connect?: Room_categoryWhereUniqueInput
+  }
+
+  export type NullableIntFieldUpdateOperationsInput = {
+    set?: number | null
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
+  }
+
+  export type HotelUpdateOneRequiredWithoutRoomsNestedInput = {
+    create?: XOR<HotelCreateWithoutRoomsInput, HotelUncheckedCreateWithoutRoomsInput>
+    connectOrCreate?: HotelCreateOrConnectWithoutRoomsInput
+    upsert?: HotelUpsertWithoutRoomsInput
+    connect?: HotelWhereUniqueInput
+    update?: XOR<XOR<HotelUpdateToOneWithWhereWithoutRoomsInput, HotelUpdateWithoutRoomsInput>, HotelUncheckedUpdateWithoutRoomsInput>
+  }
+
+  export type Room_categoryUpdateOneRequiredWithoutRoomsNestedInput = {
+    create?: XOR<Room_categoryCreateWithoutRoomsInput, Room_categoryUncheckedCreateWithoutRoomsInput>
+    connectOrCreate?: Room_categoryCreateOrConnectWithoutRoomsInput
+    upsert?: Room_categoryUpsertWithoutRoomsInput
+    connect?: Room_categoryWhereUniqueInput
+    update?: XOR<XOR<Room_categoryUpdateToOneWithWhereWithoutRoomsInput, Room_categoryUpdateWithoutRoomsInput>, Room_categoryUncheckedUpdateWithoutRoomsInput>
   }
 
   export type NestedIntFilter<$PrismaModel = never> = {
@@ -2515,6 +5879,505 @@ export namespace Prisma {
     _sum?: NestedFloatFilter<$PrismaModel>
     _min?: NestedFloatFilter<$PrismaModel>
     _max?: NestedFloatFilter<$PrismaModel>
+  }
+
+  export type NestedEnumroomtypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.roomtype | EnumroomtypeFieldRefInput<$PrismaModel>
+    in?: $Enums.roomtype[] | ListEnumroomtypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.roomtype[] | ListEnumroomtypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumroomtypeFilter<$PrismaModel> | $Enums.roomtype
+  }
+
+  export type NestedEnumroomtypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.roomtype | EnumroomtypeFieldRefInput<$PrismaModel>
+    in?: $Enums.roomtype[] | ListEnumroomtypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.roomtype[] | ListEnumroomtypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumroomtypeWithAggregatesFilter<$PrismaModel> | $Enums.roomtype
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumroomtypeFilter<$PrismaModel>
+    _max?: NestedEnumroomtypeFilter<$PrismaModel>
+  }
+
+  export type NestedIntNullableFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableFilter<$PrismaModel> | number | null
+  }
+
+  export type NestedIntNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableWithAggregatesFilter<$PrismaModel> | number | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedFloatNullableFilter<$PrismaModel>
+    _sum?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedIntNullableFilter<$PrismaModel>
+    _max?: NestedIntNullableFilter<$PrismaModel>
+  }
+
+  export type NestedFloatNullableFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatNullableFilter<$PrismaModel> | number | null
+  }
+
+  export type Room_categoryCreateWithoutHotelInput = {
+    room_type: $Enums.roomtype
+    price: number
+    createdat?: Date | string
+    updatedat?: Date | string
+    rooms?: RoomCreateNestedManyWithoutRoom_categoryInput
+  }
+
+  export type Room_categoryUncheckedCreateWithoutHotelInput = {
+    id?: number
+    room_type: $Enums.roomtype
+    price: number
+    createdat?: Date | string
+    updatedat?: Date | string
+    rooms?: RoomUncheckedCreateNestedManyWithoutRoom_categoryInput
+  }
+
+  export type Room_categoryCreateOrConnectWithoutHotelInput = {
+    where: Room_categoryWhereUniqueInput
+    create: XOR<Room_categoryCreateWithoutHotelInput, Room_categoryUncheckedCreateWithoutHotelInput>
+  }
+
+  export type Room_categoryCreateManyHotelInputEnvelope = {
+    data: Room_categoryCreateManyHotelInput | Room_categoryCreateManyHotelInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type RoomCreateWithoutHotelInput = {
+    DOA: Date | string
+    room_number: number
+    booking_id?: number | null
+    createdat?: Date | string
+    updatedat?: Date | string
+    room_category: Room_categoryCreateNestedOneWithoutRoomsInput
+  }
+
+  export type RoomUncheckedCreateWithoutHotelInput = {
+    id?: number
+    DOA: Date | string
+    room_number: number
+    room_category_id: number
+    booking_id?: number | null
+    createdat?: Date | string
+    updatedat?: Date | string
+  }
+
+  export type RoomCreateOrConnectWithoutHotelInput = {
+    where: RoomWhereUniqueInput
+    create: XOR<RoomCreateWithoutHotelInput, RoomUncheckedCreateWithoutHotelInput>
+  }
+
+  export type RoomCreateManyHotelInputEnvelope = {
+    data: RoomCreateManyHotelInput | RoomCreateManyHotelInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type Room_categoryUpsertWithWhereUniqueWithoutHotelInput = {
+    where: Room_categoryWhereUniqueInput
+    update: XOR<Room_categoryUpdateWithoutHotelInput, Room_categoryUncheckedUpdateWithoutHotelInput>
+    create: XOR<Room_categoryCreateWithoutHotelInput, Room_categoryUncheckedCreateWithoutHotelInput>
+  }
+
+  export type Room_categoryUpdateWithWhereUniqueWithoutHotelInput = {
+    where: Room_categoryWhereUniqueInput
+    data: XOR<Room_categoryUpdateWithoutHotelInput, Room_categoryUncheckedUpdateWithoutHotelInput>
+  }
+
+  export type Room_categoryUpdateManyWithWhereWithoutHotelInput = {
+    where: Room_categoryScalarWhereInput
+    data: XOR<Room_categoryUpdateManyMutationInput, Room_categoryUncheckedUpdateManyWithoutHotelInput>
+  }
+
+  export type Room_categoryScalarWhereInput = {
+    AND?: Room_categoryScalarWhereInput | Room_categoryScalarWhereInput[]
+    OR?: Room_categoryScalarWhereInput[]
+    NOT?: Room_categoryScalarWhereInput | Room_categoryScalarWhereInput[]
+    id?: IntFilter<"Room_category"> | number
+    hotel_id?: IntFilter<"Room_category"> | number
+    room_type?: EnumroomtypeFilter<"Room_category"> | $Enums.roomtype
+    price?: IntFilter<"Room_category"> | number
+    createdat?: DateTimeFilter<"Room_category"> | Date | string
+    updatedat?: DateTimeFilter<"Room_category"> | Date | string
+  }
+
+  export type RoomUpsertWithWhereUniqueWithoutHotelInput = {
+    where: RoomWhereUniqueInput
+    update: XOR<RoomUpdateWithoutHotelInput, RoomUncheckedUpdateWithoutHotelInput>
+    create: XOR<RoomCreateWithoutHotelInput, RoomUncheckedCreateWithoutHotelInput>
+  }
+
+  export type RoomUpdateWithWhereUniqueWithoutHotelInput = {
+    where: RoomWhereUniqueInput
+    data: XOR<RoomUpdateWithoutHotelInput, RoomUncheckedUpdateWithoutHotelInput>
+  }
+
+  export type RoomUpdateManyWithWhereWithoutHotelInput = {
+    where: RoomScalarWhereInput
+    data: XOR<RoomUpdateManyMutationInput, RoomUncheckedUpdateManyWithoutHotelInput>
+  }
+
+  export type RoomScalarWhereInput = {
+    AND?: RoomScalarWhereInput | RoomScalarWhereInput[]
+    OR?: RoomScalarWhereInput[]
+    NOT?: RoomScalarWhereInput | RoomScalarWhereInput[]
+    id?: IntFilter<"Room"> | number
+    hotel_id?: IntFilter<"Room"> | number
+    DOA?: DateTimeFilter<"Room"> | Date | string
+    room_number?: IntFilter<"Room"> | number
+    room_category_id?: IntFilter<"Room"> | number
+    booking_id?: IntNullableFilter<"Room"> | number | null
+    createdat?: DateTimeFilter<"Room"> | Date | string
+    updatedat?: DateTimeFilter<"Room"> | Date | string
+  }
+
+  export type HotelCreateWithoutRoom_categoriesInput = {
+    name: string
+    description: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    address: string
+    rating: number
+    ratingCount: number
+    rooms?: RoomCreateNestedManyWithoutHotelInput
+  }
+
+  export type HotelUncheckedCreateWithoutRoom_categoriesInput = {
+    id?: number
+    name: string
+    description: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    address: string
+    rating: number
+    ratingCount: number
+    rooms?: RoomUncheckedCreateNestedManyWithoutHotelInput
+  }
+
+  export type HotelCreateOrConnectWithoutRoom_categoriesInput = {
+    where: HotelWhereUniqueInput
+    create: XOR<HotelCreateWithoutRoom_categoriesInput, HotelUncheckedCreateWithoutRoom_categoriesInput>
+  }
+
+  export type RoomCreateWithoutRoom_categoryInput = {
+    DOA: Date | string
+    room_number: number
+    booking_id?: number | null
+    createdat?: Date | string
+    updatedat?: Date | string
+    hotel: HotelCreateNestedOneWithoutRoomsInput
+  }
+
+  export type RoomUncheckedCreateWithoutRoom_categoryInput = {
+    id?: number
+    hotel_id: number
+    DOA: Date | string
+    room_number: number
+    booking_id?: number | null
+    createdat?: Date | string
+    updatedat?: Date | string
+  }
+
+  export type RoomCreateOrConnectWithoutRoom_categoryInput = {
+    where: RoomWhereUniqueInput
+    create: XOR<RoomCreateWithoutRoom_categoryInput, RoomUncheckedCreateWithoutRoom_categoryInput>
+  }
+
+  export type RoomCreateManyRoom_categoryInputEnvelope = {
+    data: RoomCreateManyRoom_categoryInput | RoomCreateManyRoom_categoryInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type HotelUpsertWithoutRoom_categoriesInput = {
+    update: XOR<HotelUpdateWithoutRoom_categoriesInput, HotelUncheckedUpdateWithoutRoom_categoriesInput>
+    create: XOR<HotelCreateWithoutRoom_categoriesInput, HotelUncheckedCreateWithoutRoom_categoriesInput>
+    where?: HotelWhereInput
+  }
+
+  export type HotelUpdateToOneWithWhereWithoutRoom_categoriesInput = {
+    where?: HotelWhereInput
+    data: XOR<HotelUpdateWithoutRoom_categoriesInput, HotelUncheckedUpdateWithoutRoom_categoriesInput>
+  }
+
+  export type HotelUpdateWithoutRoom_categoriesInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    address?: StringFieldUpdateOperationsInput | string
+    rating?: FloatFieldUpdateOperationsInput | number
+    ratingCount?: IntFieldUpdateOperationsInput | number
+    rooms?: RoomUpdateManyWithoutHotelNestedInput
+  }
+
+  export type HotelUncheckedUpdateWithoutRoom_categoriesInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    address?: StringFieldUpdateOperationsInput | string
+    rating?: FloatFieldUpdateOperationsInput | number
+    ratingCount?: IntFieldUpdateOperationsInput | number
+    rooms?: RoomUncheckedUpdateManyWithoutHotelNestedInput
+  }
+
+  export type RoomUpsertWithWhereUniqueWithoutRoom_categoryInput = {
+    where: RoomWhereUniqueInput
+    update: XOR<RoomUpdateWithoutRoom_categoryInput, RoomUncheckedUpdateWithoutRoom_categoryInput>
+    create: XOR<RoomCreateWithoutRoom_categoryInput, RoomUncheckedCreateWithoutRoom_categoryInput>
+  }
+
+  export type RoomUpdateWithWhereUniqueWithoutRoom_categoryInput = {
+    where: RoomWhereUniqueInput
+    data: XOR<RoomUpdateWithoutRoom_categoryInput, RoomUncheckedUpdateWithoutRoom_categoryInput>
+  }
+
+  export type RoomUpdateManyWithWhereWithoutRoom_categoryInput = {
+    where: RoomScalarWhereInput
+    data: XOR<RoomUpdateManyMutationInput, RoomUncheckedUpdateManyWithoutRoom_categoryInput>
+  }
+
+  export type HotelCreateWithoutRoomsInput = {
+    name: string
+    description: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    address: string
+    rating: number
+    ratingCount: number
+    room_categories?: Room_categoryCreateNestedManyWithoutHotelInput
+  }
+
+  export type HotelUncheckedCreateWithoutRoomsInput = {
+    id?: number
+    name: string
+    description: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    address: string
+    rating: number
+    ratingCount: number
+    room_categories?: Room_categoryUncheckedCreateNestedManyWithoutHotelInput
+  }
+
+  export type HotelCreateOrConnectWithoutRoomsInput = {
+    where: HotelWhereUniqueInput
+    create: XOR<HotelCreateWithoutRoomsInput, HotelUncheckedCreateWithoutRoomsInput>
+  }
+
+  export type Room_categoryCreateWithoutRoomsInput = {
+    room_type: $Enums.roomtype
+    price: number
+    createdat?: Date | string
+    updatedat?: Date | string
+    hotel: HotelCreateNestedOneWithoutRoom_categoriesInput
+  }
+
+  export type Room_categoryUncheckedCreateWithoutRoomsInput = {
+    id?: number
+    hotel_id: number
+    room_type: $Enums.roomtype
+    price: number
+    createdat?: Date | string
+    updatedat?: Date | string
+  }
+
+  export type Room_categoryCreateOrConnectWithoutRoomsInput = {
+    where: Room_categoryWhereUniqueInput
+    create: XOR<Room_categoryCreateWithoutRoomsInput, Room_categoryUncheckedCreateWithoutRoomsInput>
+  }
+
+  export type HotelUpsertWithoutRoomsInput = {
+    update: XOR<HotelUpdateWithoutRoomsInput, HotelUncheckedUpdateWithoutRoomsInput>
+    create: XOR<HotelCreateWithoutRoomsInput, HotelUncheckedCreateWithoutRoomsInput>
+    where?: HotelWhereInput
+  }
+
+  export type HotelUpdateToOneWithWhereWithoutRoomsInput = {
+    where?: HotelWhereInput
+    data: XOR<HotelUpdateWithoutRoomsInput, HotelUncheckedUpdateWithoutRoomsInput>
+  }
+
+  export type HotelUpdateWithoutRoomsInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    address?: StringFieldUpdateOperationsInput | string
+    rating?: FloatFieldUpdateOperationsInput | number
+    ratingCount?: IntFieldUpdateOperationsInput | number
+    room_categories?: Room_categoryUpdateManyWithoutHotelNestedInput
+  }
+
+  export type HotelUncheckedUpdateWithoutRoomsInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    address?: StringFieldUpdateOperationsInput | string
+    rating?: FloatFieldUpdateOperationsInput | number
+    ratingCount?: IntFieldUpdateOperationsInput | number
+    room_categories?: Room_categoryUncheckedUpdateManyWithoutHotelNestedInput
+  }
+
+  export type Room_categoryUpsertWithoutRoomsInput = {
+    update: XOR<Room_categoryUpdateWithoutRoomsInput, Room_categoryUncheckedUpdateWithoutRoomsInput>
+    create: XOR<Room_categoryCreateWithoutRoomsInput, Room_categoryUncheckedCreateWithoutRoomsInput>
+    where?: Room_categoryWhereInput
+  }
+
+  export type Room_categoryUpdateToOneWithWhereWithoutRoomsInput = {
+    where?: Room_categoryWhereInput
+    data: XOR<Room_categoryUpdateWithoutRoomsInput, Room_categoryUncheckedUpdateWithoutRoomsInput>
+  }
+
+  export type Room_categoryUpdateWithoutRoomsInput = {
+    room_type?: EnumroomtypeFieldUpdateOperationsInput | $Enums.roomtype
+    price?: IntFieldUpdateOperationsInput | number
+    createdat?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedat?: DateTimeFieldUpdateOperationsInput | Date | string
+    hotel?: HotelUpdateOneRequiredWithoutRoom_categoriesNestedInput
+  }
+
+  export type Room_categoryUncheckedUpdateWithoutRoomsInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    hotel_id?: IntFieldUpdateOperationsInput | number
+    room_type?: EnumroomtypeFieldUpdateOperationsInput | $Enums.roomtype
+    price?: IntFieldUpdateOperationsInput | number
+    createdat?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedat?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type Room_categoryCreateManyHotelInput = {
+    id?: number
+    room_type: $Enums.roomtype
+    price: number
+    createdat?: Date | string
+    updatedat?: Date | string
+  }
+
+  export type RoomCreateManyHotelInput = {
+    id?: number
+    DOA: Date | string
+    room_number: number
+    room_category_id: number
+    booking_id?: number | null
+    createdat?: Date | string
+    updatedat?: Date | string
+  }
+
+  export type Room_categoryUpdateWithoutHotelInput = {
+    room_type?: EnumroomtypeFieldUpdateOperationsInput | $Enums.roomtype
+    price?: IntFieldUpdateOperationsInput | number
+    createdat?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedat?: DateTimeFieldUpdateOperationsInput | Date | string
+    rooms?: RoomUpdateManyWithoutRoom_categoryNestedInput
+  }
+
+  export type Room_categoryUncheckedUpdateWithoutHotelInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    room_type?: EnumroomtypeFieldUpdateOperationsInput | $Enums.roomtype
+    price?: IntFieldUpdateOperationsInput | number
+    createdat?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedat?: DateTimeFieldUpdateOperationsInput | Date | string
+    rooms?: RoomUncheckedUpdateManyWithoutRoom_categoryNestedInput
+  }
+
+  export type Room_categoryUncheckedUpdateManyWithoutHotelInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    room_type?: EnumroomtypeFieldUpdateOperationsInput | $Enums.roomtype
+    price?: IntFieldUpdateOperationsInput | number
+    createdat?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedat?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RoomUpdateWithoutHotelInput = {
+    DOA?: DateTimeFieldUpdateOperationsInput | Date | string
+    room_number?: IntFieldUpdateOperationsInput | number
+    booking_id?: NullableIntFieldUpdateOperationsInput | number | null
+    createdat?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedat?: DateTimeFieldUpdateOperationsInput | Date | string
+    room_category?: Room_categoryUpdateOneRequiredWithoutRoomsNestedInput
+  }
+
+  export type RoomUncheckedUpdateWithoutHotelInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    DOA?: DateTimeFieldUpdateOperationsInput | Date | string
+    room_number?: IntFieldUpdateOperationsInput | number
+    room_category_id?: IntFieldUpdateOperationsInput | number
+    booking_id?: NullableIntFieldUpdateOperationsInput | number | null
+    createdat?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedat?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RoomUncheckedUpdateManyWithoutHotelInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    DOA?: DateTimeFieldUpdateOperationsInput | Date | string
+    room_number?: IntFieldUpdateOperationsInput | number
+    room_category_id?: IntFieldUpdateOperationsInput | number
+    booking_id?: NullableIntFieldUpdateOperationsInput | number | null
+    createdat?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedat?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RoomCreateManyRoom_categoryInput = {
+    id?: number
+    hotel_id: number
+    DOA: Date | string
+    room_number: number
+    booking_id?: number | null
+    createdat?: Date | string
+    updatedat?: Date | string
+  }
+
+  export type RoomUpdateWithoutRoom_categoryInput = {
+    DOA?: DateTimeFieldUpdateOperationsInput | Date | string
+    room_number?: IntFieldUpdateOperationsInput | number
+    booking_id?: NullableIntFieldUpdateOperationsInput | number | null
+    createdat?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedat?: DateTimeFieldUpdateOperationsInput | Date | string
+    hotel?: HotelUpdateOneRequiredWithoutRoomsNestedInput
+  }
+
+  export type RoomUncheckedUpdateWithoutRoom_categoryInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    hotel_id?: IntFieldUpdateOperationsInput | number
+    DOA?: DateTimeFieldUpdateOperationsInput | Date | string
+    room_number?: IntFieldUpdateOperationsInput | number
+    booking_id?: NullableIntFieldUpdateOperationsInput | number | null
+    createdat?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedat?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RoomUncheckedUpdateManyWithoutRoom_categoryInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    hotel_id?: IntFieldUpdateOperationsInput | number
+    DOA?: DateTimeFieldUpdateOperationsInput | Date | string
+    room_number?: IntFieldUpdateOperationsInput | number
+    booking_id?: NullableIntFieldUpdateOperationsInput | number | null
+    createdat?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedat?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
 

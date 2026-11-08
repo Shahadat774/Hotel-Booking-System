@@ -131,6 +131,26 @@ exports.Prisma.HotelScalarFieldEnum = {
   ratingCount: 'ratingCount'
 };
 
+exports.Prisma.Room_categoryScalarFieldEnum = {
+  id: 'id',
+  hotel_id: 'hotel_id',
+  room_type: 'room_type',
+  price: 'price',
+  createdat: 'createdat',
+  updatedat: 'updatedat'
+};
+
+exports.Prisma.RoomScalarFieldEnum = {
+  id: 'id',
+  hotel_id: 'hotel_id',
+  DOA: 'DOA',
+  room_number: 'room_number',
+  room_category_id: 'room_category_id',
+  booking_id: 'booking_id',
+  createdat: 'createdat',
+  updatedat: 'updatedat'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -141,9 +161,19 @@ exports.Prisma.QueryMode = {
   insensitive: 'insensitive'
 };
 
+exports.Prisma.NullsOrder = {
+  first: 'first',
+  last: 'last'
+};
+exports.roomtype = exports.$Enums.roomtype = {
+  single: 'single',
+  double: 'double'
+};
 
 exports.Prisma.ModelName = {
-  Hotel: 'Hotel'
+  Hotel: 'Hotel',
+  Room_category: 'Room_category',
+  Room: 'Room'
 };
 
 /**

@@ -17,4 +17,34 @@ model Hotel {
   address String
   rating    Float
   ratingCount  Int
+  room_categories Room_category[]
+  rooms           Room[]  
+}
+
+model Room_category {
+  id   Int      @id @default(autoincrement())
+  hotel_id Int
+  room_type roomtype
+  price Int 
+  createdat DateTime @default(now())
+  updatedat DateTime @updatedAt  
+  hotel   Hotel   @relation(fields: [hotel_id], references: [id])
+  rooms     Room[]
+}
+
+model Room {
+  id    Int      @id @default(autoincrement())
+  hotel_id Int
+  DOA DateTime 
+  room_number Int
+  room_category_id Int
+  booking_id Int?
+  createdat DateTime @default(now())
+  updatedat DateTime @updatedAt
+  hotel   Hotel   @relation(fields: [hotel_id], references: [id])
+  room_category   Room_category   @relation(fields: [room_category_id], references: [id])
+}
+enum roomtype{
+  single
+  double
 }
