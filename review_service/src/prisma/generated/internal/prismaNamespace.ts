@@ -533,6 +533,7 @@ export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof
 export const ReviewScalarFieldEnum = {
   id: 'id',
   userid: 'userid',
+  hotelid: 'hotelid',
   comment: 'comment',
   rating: 'rating',
   createdAt: 'createdAt'

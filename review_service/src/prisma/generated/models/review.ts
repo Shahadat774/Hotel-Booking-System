@@ -29,18 +29,21 @@ export type AggregateReview = {
 export type ReviewAvgAggregateOutputType = {
   id: number | null
   userid: number | null
+  hotelid: number | null
   rating: number | null
 }
 
 export type ReviewSumAggregateOutputType = {
   id: number | null
   userid: number | null
+  hotelid: number | null
   rating: number | null
 }
 
 export type ReviewMinAggregateOutputType = {
   id: number | null
   userid: number | null
+  hotelid: number | null
   comment: string | null
   rating: number | null
   createdAt: Date | null
@@ -49,6 +52,7 @@ export type ReviewMinAggregateOutputType = {
 export type ReviewMaxAggregateOutputType = {
   id: number | null
   userid: number | null
+  hotelid: number | null
   comment: string | null
   rating: number | null
   createdAt: Date | null
@@ -57,6 +61,7 @@ export type ReviewMaxAggregateOutputType = {
 export type ReviewCountAggregateOutputType = {
   id: number
   userid: number
+  hotelid: number
   comment: number
   rating: number
   createdAt: number
@@ -67,18 +72,21 @@ export type ReviewCountAggregateOutputType = {
 export type ReviewAvgAggregateInputType = {
   id?: true
   userid?: true
+  hotelid?: true
   rating?: true
 }
 
 export type ReviewSumAggregateInputType = {
   id?: true
   userid?: true
+  hotelid?: true
   rating?: true
 }
 
 export type ReviewMinAggregateInputType = {
   id?: true
   userid?: true
+  hotelid?: true
   comment?: true
   rating?: true
   createdAt?: true
@@ -87,6 +95,7 @@ export type ReviewMinAggregateInputType = {
 export type ReviewMaxAggregateInputType = {
   id?: true
   userid?: true
+  hotelid?: true
   comment?: true
   rating?: true
   createdAt?: true
@@ -95,6 +104,7 @@ export type ReviewMaxAggregateInputType = {
 export type ReviewCountAggregateInputType = {
   id?: true
   userid?: true
+  hotelid?: true
   comment?: true
   rating?: true
   createdAt?: true
@@ -190,6 +200,7 @@ export type reviewGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalA
 export type ReviewGroupByOutputType = {
   id: number
   userid: number
+  hotelid: number
   comment: string | null
   rating: number
   createdAt: Date
@@ -221,6 +232,7 @@ export type reviewWhereInput = {
   NOT?: Prisma.reviewWhereInput | Prisma.reviewWhereInput[]
   id?: Prisma.IntFilter<"review"> | number
   userid?: Prisma.IntFilter<"review"> | number
+  hotelid?: Prisma.IntFilter<"review"> | number
   comment?: Prisma.StringNullableFilter<"review"> | string | null
   rating?: Prisma.IntFilter<"review"> | number
   createdAt?: Prisma.DateTimeFilter<"review"> | Date | string
@@ -229,6 +241,7 @@ export type reviewWhereInput = {
 export type reviewOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   userid?: Prisma.SortOrder
+  hotelid?: Prisma.SortOrder
   comment?: Prisma.SortOrderInput | Prisma.SortOrder
   rating?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -240,6 +253,7 @@ export type reviewWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.reviewWhereInput[]
   NOT?: Prisma.reviewWhereInput | Prisma.reviewWhereInput[]
   userid?: Prisma.IntFilter<"review"> | number
+  hotelid?: Prisma.IntFilter<"review"> | number
   comment?: Prisma.StringNullableFilter<"review"> | string | null
   rating?: Prisma.IntFilter<"review"> | number
   createdAt?: Prisma.DateTimeFilter<"review"> | Date | string
@@ -248,6 +262,7 @@ export type reviewWhereUniqueInput = Prisma.AtLeast<{
 export type reviewOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   userid?: Prisma.SortOrder
+  hotelid?: Prisma.SortOrder
   comment?: Prisma.SortOrderInput | Prisma.SortOrder
   rating?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -264,6 +279,7 @@ export type reviewScalarWhereWithAggregatesInput = {
   NOT?: Prisma.reviewScalarWhereWithAggregatesInput | Prisma.reviewScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"review"> | number
   userid?: Prisma.IntWithAggregatesFilter<"review"> | number
+  hotelid?: Prisma.IntWithAggregatesFilter<"review"> | number
   comment?: Prisma.StringNullableWithAggregatesFilter<"review"> | string | null
   rating?: Prisma.IntWithAggregatesFilter<"review"> | number
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"review"> | Date | string
@@ -271,6 +287,7 @@ export type reviewScalarWhereWithAggregatesInput = {
 
 export type reviewCreateInput = {
   userid: number
+  hotelid: number
   comment?: string | null
   rating: number
   createdAt?: Date | string
@@ -279,6 +296,7 @@ export type reviewCreateInput = {
 export type reviewUncheckedCreateInput = {
   id?: number
   userid: number
+  hotelid: number
   comment?: string | null
   rating: number
   createdAt?: Date | string
@@ -286,6 +304,7 @@ export type reviewUncheckedCreateInput = {
 
 export type reviewUpdateInput = {
   userid?: Prisma.IntFieldUpdateOperationsInput | number
+  hotelid?: Prisma.IntFieldUpdateOperationsInput | number
   comment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rating?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -294,6 +313,7 @@ export type reviewUpdateInput = {
 export type reviewUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   userid?: Prisma.IntFieldUpdateOperationsInput | number
+  hotelid?: Prisma.IntFieldUpdateOperationsInput | number
   comment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rating?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -302,6 +322,7 @@ export type reviewUncheckedUpdateInput = {
 export type reviewCreateManyInput = {
   id?: number
   userid: number
+  hotelid: number
   comment?: string | null
   rating: number
   createdAt?: Date | string
@@ -309,6 +330,7 @@ export type reviewCreateManyInput = {
 
 export type reviewUpdateManyMutationInput = {
   userid?: Prisma.IntFieldUpdateOperationsInput | number
+  hotelid?: Prisma.IntFieldUpdateOperationsInput | number
   comment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rating?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -317,6 +339,7 @@ export type reviewUpdateManyMutationInput = {
 export type reviewUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   userid?: Prisma.IntFieldUpdateOperationsInput | number
+  hotelid?: Prisma.IntFieldUpdateOperationsInput | number
   comment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rating?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -325,6 +348,7 @@ export type reviewUncheckedUpdateManyInput = {
 export type reviewCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userid?: Prisma.SortOrder
+  hotelid?: Prisma.SortOrder
   comment?: Prisma.SortOrder
   rating?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -333,12 +357,14 @@ export type reviewCountOrderByAggregateInput = {
 export type reviewAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userid?: Prisma.SortOrder
+  hotelid?: Prisma.SortOrder
   rating?: Prisma.SortOrder
 }
 
 export type reviewMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userid?: Prisma.SortOrder
+  hotelid?: Prisma.SortOrder
   comment?: Prisma.SortOrder
   rating?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -347,6 +373,7 @@ export type reviewMaxOrderByAggregateInput = {
 export type reviewMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userid?: Prisma.SortOrder
+  hotelid?: Prisma.SortOrder
   comment?: Prisma.SortOrder
   rating?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -355,6 +382,7 @@ export type reviewMinOrderByAggregateInput = {
 export type reviewSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userid?: Prisma.SortOrder
+  hotelid?: Prisma.SortOrder
   rating?: Prisma.SortOrder
 }
 
@@ -379,6 +407,7 @@ export type DateTimeFieldUpdateOperationsInput = {
 export type reviewSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   userid?: boolean
+  hotelid?: boolean
   comment?: boolean
   rating?: boolean
   createdAt?: boolean
@@ -387,6 +416,7 @@ export type reviewSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
 export type reviewSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   userid?: boolean
+  hotelid?: boolean
   comment?: boolean
   rating?: boolean
   createdAt?: boolean
@@ -395,6 +425,7 @@ export type reviewSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
 export type reviewSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   userid?: boolean
+  hotelid?: boolean
   comment?: boolean
   rating?: boolean
   createdAt?: boolean
@@ -403,12 +434,13 @@ export type reviewSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
 export type reviewSelectScalar = {
   id?: boolean
   userid?: boolean
+  hotelid?: boolean
   comment?: boolean
   rating?: boolean
   createdAt?: boolean
 }
 
-export type reviewOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userid" | "comment" | "rating" | "createdAt", ExtArgs["result"]["review"]>
+export type reviewOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userid" | "hotelid" | "comment" | "rating" | "createdAt", ExtArgs["result"]["review"]>
 
 export type $reviewPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "review"
@@ -416,6 +448,7 @@ export type $reviewPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     userid: number
+    hotelid: number
     comment: string | null
     rating: number
     createdAt: Date
@@ -844,6 +877,7 @@ export interface Prisma__reviewClient<T, Null = never, ExtArgs extends runtime.T
 export interface reviewFieldRefs {
   readonly id: Prisma.FieldRef<"review", 'Int'>
   readonly userid: Prisma.FieldRef<"review", 'Int'>
+  readonly hotelid: Prisma.FieldRef<"review", 'Int'>
   readonly comment: Prisma.FieldRef<"review", 'String'>
   readonly rating: Prisma.FieldRef<"review", 'Int'>
   readonly createdAt: Prisma.FieldRef<"review", 'DateTime'>
