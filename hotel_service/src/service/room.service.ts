@@ -32,9 +32,21 @@ export const createRoomsForNextDays = async () => {
 
 export const Findrooms=async(id:number,type:any,doa:Date)=>{
   try{
- const result=await get_hotel_rooms(id,type,doa);
- return result;
-  }
+    const now = new Date();
+    const d = new Date(doa);
+
+      if (isNaN(doa.getTime())) {
+      return ("Invalid Date" );
+       }
+
+     if (now <= doa) {
+       const result=await get_hotel_rooms(id,type,doa);
+       return result;
+     }
+     else{
+       return ("Invalid Date" );
+     }
+   }
   catch(e){
     return e;
   }
