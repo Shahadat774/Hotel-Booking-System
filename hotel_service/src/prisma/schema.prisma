@@ -15,10 +15,10 @@ model Hotel {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
   address String
-  rating    Float
-  ratingCount  Int
+  rating    Float    @default(0)
+  ratingCount  Int   @default(0)
   room_categories Room_category[]
-  rooms           Room[]  
+  
 }
 
 model Room_category {
@@ -26,23 +26,25 @@ model Room_category {
   hotel_id Int
   room_type roomtype
   price Int 
+  totalrooms Int
   createdat DateTime @default(now())
   updatedat DateTime @updatedAt  
-  hotel   Hotel   @relation(fields: [hotel_id], references: [id])
+  hotel   Hotel   @relation(fields: [hotel_id], references: [id], onDelete: Cascade)
   rooms     Room[]
+  @@unique([hotel_id, room_type])
 }
 
 model Room {
   id    Int      @id @default(autoincrement())
-  hotel_id Int
-  DOA DateTime 
+  DOA DateTime   @db.Date
   room_number Int
   room_category_id Int
   booking_id Int?
   createdat DateTime @default(now())
   updatedat DateTime @updatedAt
-  hotel   Hotel   @relation(fields: [hotel_id], references: [id])
-  room_category   Room_category   @relation(fields: [room_category_id], references: [id])
+  room_category   Room_category   @relation(fields: [room_category_id], references: [id],onDelete: Cascade)
+
+  @@unique([room_category_id, room_number, DOA])
 }
 enum roomtype{
   single

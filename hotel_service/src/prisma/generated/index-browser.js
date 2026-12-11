@@ -136,13 +136,13 @@ exports.Prisma.Room_categoryScalarFieldEnum = {
   hotel_id: 'hotel_id',
   room_type: 'room_type',
   price: 'price',
+  totalrooms: 'totalrooms',
   createdat: 'createdat',
   updatedat: 'updatedat'
 };
 
 exports.Prisma.RoomScalarFieldEnum = {
   id: 'id',
-  hotel_id: 'hotel_id',
   DOA: 'DOA',
   room_number: 'room_number',
   room_category_id: 'room_category_id',

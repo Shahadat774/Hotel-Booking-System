@@ -1094,12 +1094,10 @@ export namespace Prisma {
 
   export type HotelCountOutputType = {
     room_categories: number
-    rooms: number
   }
 
   export type HotelCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     room_categories?: boolean | HotelCountOutputTypeCountRoom_categoriesArgs
-    rooms?: boolean | HotelCountOutputTypeCountRoomsArgs
   }
 
   // Custom InputTypes
@@ -1118,13 +1116,6 @@ export namespace Prisma {
    */
   export type HotelCountOutputTypeCountRoom_categoriesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: Room_categoryWhereInput
-  }
-
-  /**
-   * HotelCountOutputType without action
-   */
-  export type HotelCountOutputTypeCountRoomsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: RoomWhereInput
   }
 
 
@@ -1394,7 +1385,6 @@ export namespace Prisma {
     rating?: boolean
     ratingCount?: boolean
     room_categories?: boolean | Hotel$room_categoriesArgs<ExtArgs>
-    rooms?: boolean | Hotel$roomsArgs<ExtArgs>
     _count?: boolean | HotelCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["hotel"]>
 
@@ -1434,7 +1424,6 @@ export namespace Prisma {
   export type HotelOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "description" | "createdAt" | "updatedAt" | "address" | "rating" | "ratingCount", ExtArgs["result"]["hotel"]>
   export type HotelInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     room_categories?: boolean | Hotel$room_categoriesArgs<ExtArgs>
-    rooms?: boolean | Hotel$roomsArgs<ExtArgs>
     _count?: boolean | HotelCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type HotelIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -1444,7 +1433,6 @@ export namespace Prisma {
     name: "Hotel"
     objects: {
       room_categories: Prisma.$Room_categoryPayload<ExtArgs>[]
-      rooms: Prisma.$RoomPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
@@ -1850,7 +1838,6 @@ export namespace Prisma {
   export interface Prisma__HotelClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     room_categories<T extends Hotel$room_categoriesArgs<ExtArgs> = {}>(args?: Subset<T, Hotel$room_categoriesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$Room_categoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-    rooms<T extends Hotel$roomsArgs<ExtArgs> = {}>(args?: Subset<T, Hotel$roomsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RoomPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2305,30 +2292,6 @@ export namespace Prisma {
   }
 
   /**
-   * Hotel.rooms
-   */
-  export type Hotel$roomsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Room
-     */
-    select?: RoomSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Room
-     */
-    omit?: RoomOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: RoomInclude<ExtArgs> | null
-    where?: RoomWhereInput
-    orderBy?: RoomOrderByWithRelationInput | RoomOrderByWithRelationInput[]
-    cursor?: RoomWhereUniqueInput
-    take?: number
-    skip?: number
-    distinct?: RoomScalarFieldEnum | RoomScalarFieldEnum[]
-  }
-
-  /**
    * Hotel without action
    */
   export type HotelDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -2363,12 +2326,14 @@ export namespace Prisma {
     id: number | null
     hotel_id: number | null
     price: number | null
+    totalrooms: number | null
   }
 
   export type Room_categorySumAggregateOutputType = {
     id: number | null
     hotel_id: number | null
     price: number | null
+    totalrooms: number | null
   }
 
   export type Room_categoryMinAggregateOutputType = {
@@ -2376,6 +2341,7 @@ export namespace Prisma {
     hotel_id: number | null
     room_type: $Enums.roomtype | null
     price: number | null
+    totalrooms: number | null
     createdat: Date | null
     updatedat: Date | null
   }
@@ -2385,6 +2351,7 @@ export namespace Prisma {
     hotel_id: number | null
     room_type: $Enums.roomtype | null
     price: number | null
+    totalrooms: number | null
     createdat: Date | null
     updatedat: Date | null
   }
@@ -2394,6 +2361,7 @@ export namespace Prisma {
     hotel_id: number
     room_type: number
     price: number
+    totalrooms: number
     createdat: number
     updatedat: number
     _all: number
@@ -2404,12 +2372,14 @@ export namespace Prisma {
     id?: true
     hotel_id?: true
     price?: true
+    totalrooms?: true
   }
 
   export type Room_categorySumAggregateInputType = {
     id?: true
     hotel_id?: true
     price?: true
+    totalrooms?: true
   }
 
   export type Room_categoryMinAggregateInputType = {
@@ -2417,6 +2387,7 @@ export namespace Prisma {
     hotel_id?: true
     room_type?: true
     price?: true
+    totalrooms?: true
     createdat?: true
     updatedat?: true
   }
@@ -2426,6 +2397,7 @@ export namespace Prisma {
     hotel_id?: true
     room_type?: true
     price?: true
+    totalrooms?: true
     createdat?: true
     updatedat?: true
   }
@@ -2435,6 +2407,7 @@ export namespace Prisma {
     hotel_id?: true
     room_type?: true
     price?: true
+    totalrooms?: true
     createdat?: true
     updatedat?: true
     _all?: true
@@ -2531,6 +2504,7 @@ export namespace Prisma {
     hotel_id: number
     room_type: $Enums.roomtype
     price: number
+    totalrooms: number
     createdat: Date
     updatedat: Date
     _count: Room_categoryCountAggregateOutputType | null
@@ -2559,6 +2533,7 @@ export namespace Prisma {
     hotel_id?: boolean
     room_type?: boolean
     price?: boolean
+    totalrooms?: boolean
     createdat?: boolean
     updatedat?: boolean
     hotel?: boolean | HotelDefaultArgs<ExtArgs>
@@ -2571,6 +2546,7 @@ export namespace Prisma {
     hotel_id?: boolean
     room_type?: boolean
     price?: boolean
+    totalrooms?: boolean
     createdat?: boolean
     updatedat?: boolean
     hotel?: boolean | HotelDefaultArgs<ExtArgs>
@@ -2581,6 +2557,7 @@ export namespace Prisma {
     hotel_id?: boolean
     room_type?: boolean
     price?: boolean
+    totalrooms?: boolean
     createdat?: boolean
     updatedat?: boolean
     hotel?: boolean | HotelDefaultArgs<ExtArgs>
@@ -2591,11 +2568,12 @@ export namespace Prisma {
     hotel_id?: boolean
     room_type?: boolean
     price?: boolean
+    totalrooms?: boolean
     createdat?: boolean
     updatedat?: boolean
   }
 
-  export type Room_categoryOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "hotel_id" | "room_type" | "price" | "createdat" | "updatedat", ExtArgs["result"]["room_category"]>
+  export type Room_categoryOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "hotel_id" | "room_type" | "price" | "totalrooms" | "createdat" | "updatedat", ExtArgs["result"]["room_category"]>
   export type Room_categoryInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     hotel?: boolean | HotelDefaultArgs<ExtArgs>
     rooms?: boolean | Room_category$roomsArgs<ExtArgs>
@@ -2619,6 +2597,7 @@ export namespace Prisma {
       hotel_id: number
       room_type: $Enums.roomtype
       price: number
+      totalrooms: number
       createdat: Date
       updatedat: Date
     }, ExtArgs["result"]["room_category"]>
@@ -3050,6 +3029,7 @@ export namespace Prisma {
     readonly hotel_id: FieldRef<"Room_category", 'Int'>
     readonly room_type: FieldRef<"Room_category", 'roomtype'>
     readonly price: FieldRef<"Room_category", 'Int'>
+    readonly totalrooms: FieldRef<"Room_category", 'Int'>
     readonly createdat: FieldRef<"Room_category", 'DateTime'>
     readonly updatedat: FieldRef<"Room_category", 'DateTime'>
   }
@@ -3509,7 +3489,6 @@ export namespace Prisma {
 
   export type RoomAvgAggregateOutputType = {
     id: number | null
-    hotel_id: number | null
     room_number: number | null
     room_category_id: number | null
     booking_id: number | null
@@ -3517,7 +3496,6 @@ export namespace Prisma {
 
   export type RoomSumAggregateOutputType = {
     id: number | null
-    hotel_id: number | null
     room_number: number | null
     room_category_id: number | null
     booking_id: number | null
@@ -3525,7 +3503,6 @@ export namespace Prisma {
 
   export type RoomMinAggregateOutputType = {
     id: number | null
-    hotel_id: number | null
     DOA: Date | null
     room_number: number | null
     room_category_id: number | null
@@ -3536,7 +3513,6 @@ export namespace Prisma {
 
   export type RoomMaxAggregateOutputType = {
     id: number | null
-    hotel_id: number | null
     DOA: Date | null
     room_number: number | null
     room_category_id: number | null
@@ -3547,7 +3523,6 @@ export namespace Prisma {
 
   export type RoomCountAggregateOutputType = {
     id: number
-    hotel_id: number
     DOA: number
     room_number: number
     room_category_id: number
@@ -3560,7 +3535,6 @@ export namespace Prisma {
 
   export type RoomAvgAggregateInputType = {
     id?: true
-    hotel_id?: true
     room_number?: true
     room_category_id?: true
     booking_id?: true
@@ -3568,7 +3542,6 @@ export namespace Prisma {
 
   export type RoomSumAggregateInputType = {
     id?: true
-    hotel_id?: true
     room_number?: true
     room_category_id?: true
     booking_id?: true
@@ -3576,7 +3549,6 @@ export namespace Prisma {
 
   export type RoomMinAggregateInputType = {
     id?: true
-    hotel_id?: true
     DOA?: true
     room_number?: true
     room_category_id?: true
@@ -3587,7 +3559,6 @@ export namespace Prisma {
 
   export type RoomMaxAggregateInputType = {
     id?: true
-    hotel_id?: true
     DOA?: true
     room_number?: true
     room_category_id?: true
@@ -3598,7 +3569,6 @@ export namespace Prisma {
 
   export type RoomCountAggregateInputType = {
     id?: true
-    hotel_id?: true
     DOA?: true
     room_number?: true
     room_category_id?: true
@@ -3696,7 +3666,6 @@ export namespace Prisma {
 
   export type RoomGroupByOutputType = {
     id: number
-    hotel_id: number
     DOA: Date
     room_number: number
     room_category_id: number
@@ -3726,46 +3695,39 @@ export namespace Prisma {
 
   export type RoomSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
-    hotel_id?: boolean
     DOA?: boolean
     room_number?: boolean
     room_category_id?: boolean
     booking_id?: boolean
     createdat?: boolean
     updatedat?: boolean
-    hotel?: boolean | HotelDefaultArgs<ExtArgs>
     room_category?: boolean | Room_categoryDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["room"]>
 
   export type RoomSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
-    hotel_id?: boolean
     DOA?: boolean
     room_number?: boolean
     room_category_id?: boolean
     booking_id?: boolean
     createdat?: boolean
     updatedat?: boolean
-    hotel?: boolean | HotelDefaultArgs<ExtArgs>
     room_category?: boolean | Room_categoryDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["room"]>
 
   export type RoomSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
-    hotel_id?: boolean
     DOA?: boolean
     room_number?: boolean
     room_category_id?: boolean
     booking_id?: boolean
     createdat?: boolean
     updatedat?: boolean
-    hotel?: boolean | HotelDefaultArgs<ExtArgs>
     room_category?: boolean | Room_categoryDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["room"]>
 
   export type RoomSelectScalar = {
     id?: boolean
-    hotel_id?: boolean
     DOA?: boolean
     room_number?: boolean
     room_category_id?: boolean
@@ -3774,29 +3736,24 @@ export namespace Prisma {
     updatedat?: boolean
   }
 
-  export type RoomOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "hotel_id" | "DOA" | "room_number" | "room_category_id" | "booking_id" | "createdat" | "updatedat", ExtArgs["result"]["room"]>
+  export type RoomOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "DOA" | "room_number" | "room_category_id" | "booking_id" | "createdat" | "updatedat", ExtArgs["result"]["room"]>
   export type RoomInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    hotel?: boolean | HotelDefaultArgs<ExtArgs>
     room_category?: boolean | Room_categoryDefaultArgs<ExtArgs>
   }
   export type RoomIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    hotel?: boolean | HotelDefaultArgs<ExtArgs>
     room_category?: boolean | Room_categoryDefaultArgs<ExtArgs>
   }
   export type RoomIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    hotel?: boolean | HotelDefaultArgs<ExtArgs>
     room_category?: boolean | Room_categoryDefaultArgs<ExtArgs>
   }
 
   export type $RoomPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Room"
     objects: {
-      hotel: Prisma.$HotelPayload<ExtArgs>
       room_category: Prisma.$Room_categoryPayload<ExtArgs>
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
-      hotel_id: number
       DOA: Date
       room_number: number
       room_category_id: number
@@ -4197,7 +4154,6 @@ export namespace Prisma {
    */
   export interface Prisma__RoomClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    hotel<T extends HotelDefaultArgs<ExtArgs> = {}>(args?: Subset<T, HotelDefaultArgs<ExtArgs>>): Prisma__HotelClient<$Result.GetResult<Prisma.$HotelPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     room_category<T extends Room_categoryDefaultArgs<ExtArgs> = {}>(args?: Subset<T, Room_categoryDefaultArgs<ExtArgs>>): Prisma__Room_categoryClient<$Result.GetResult<Prisma.$Room_categoryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -4229,7 +4185,6 @@ export namespace Prisma {
    */
   interface RoomFieldRefs {
     readonly id: FieldRef<"Room", 'Int'>
-    readonly hotel_id: FieldRef<"Room", 'Int'>
     readonly DOA: FieldRef<"Room", 'DateTime'>
     readonly room_number: FieldRef<"Room", 'Int'>
     readonly room_category_id: FieldRef<"Room", 'Int'>
@@ -4688,6 +4643,7 @@ export namespace Prisma {
     hotel_id: 'hotel_id',
     room_type: 'room_type',
     price: 'price',
+    totalrooms: 'totalrooms',
     createdat: 'createdat',
     updatedat: 'updatedat'
   };
@@ -4697,7 +4653,6 @@ export namespace Prisma {
 
   export const RoomScalarFieldEnum: {
     id: 'id',
-    hotel_id: 'hotel_id',
     DOA: 'DOA',
     room_number: 'room_number',
     room_category_id: 'room_category_id',
@@ -4824,7 +4779,6 @@ export namespace Prisma {
     rating?: FloatFilter<"Hotel"> | number
     ratingCount?: IntFilter<"Hotel"> | number
     room_categories?: Room_categoryListRelationFilter
-    rooms?: RoomListRelationFilter
   }
 
   export type HotelOrderByWithRelationInput = {
@@ -4837,7 +4791,6 @@ export namespace Prisma {
     rating?: SortOrder
     ratingCount?: SortOrder
     room_categories?: Room_categoryOrderByRelationAggregateInput
-    rooms?: RoomOrderByRelationAggregateInput
   }
 
   export type HotelWhereUniqueInput = Prisma.AtLeast<{
@@ -4853,7 +4806,6 @@ export namespace Prisma {
     rating?: FloatFilter<"Hotel"> | number
     ratingCount?: IntFilter<"Hotel"> | number
     room_categories?: Room_categoryListRelationFilter
-    rooms?: RoomListRelationFilter
   }, "id">
 
   export type HotelOrderByWithAggregationInput = {
@@ -4894,6 +4846,7 @@ export namespace Prisma {
     hotel_id?: IntFilter<"Room_category"> | number
     room_type?: EnumroomtypeFilter<"Room_category"> | $Enums.roomtype
     price?: IntFilter<"Room_category"> | number
+    totalrooms?: IntFilter<"Room_category"> | number
     createdat?: DateTimeFilter<"Room_category"> | Date | string
     updatedat?: DateTimeFilter<"Room_category"> | Date | string
     hotel?: XOR<HotelScalarRelationFilter, HotelWhereInput>
@@ -4905,6 +4858,7 @@ export namespace Prisma {
     hotel_id?: SortOrder
     room_type?: SortOrder
     price?: SortOrder
+    totalrooms?: SortOrder
     createdat?: SortOrder
     updatedat?: SortOrder
     hotel?: HotelOrderByWithRelationInput
@@ -4913,23 +4867,26 @@ export namespace Prisma {
 
   export type Room_categoryWhereUniqueInput = Prisma.AtLeast<{
     id?: number
+    hotel_id_room_type?: Room_categoryHotel_idRoom_typeCompoundUniqueInput
     AND?: Room_categoryWhereInput | Room_categoryWhereInput[]
     OR?: Room_categoryWhereInput[]
     NOT?: Room_categoryWhereInput | Room_categoryWhereInput[]
     hotel_id?: IntFilter<"Room_category"> | number
     room_type?: EnumroomtypeFilter<"Room_category"> | $Enums.roomtype
     price?: IntFilter<"Room_category"> | number
+    totalrooms?: IntFilter<"Room_category"> | number
     createdat?: DateTimeFilter<"Room_category"> | Date | string
     updatedat?: DateTimeFilter<"Room_category"> | Date | string
     hotel?: XOR<HotelScalarRelationFilter, HotelWhereInput>
     rooms?: RoomListRelationFilter
-  }, "id">
+  }, "id" | "hotel_id_room_type">
 
   export type Room_categoryOrderByWithAggregationInput = {
     id?: SortOrder
     hotel_id?: SortOrder
     room_type?: SortOrder
     price?: SortOrder
+    totalrooms?: SortOrder
     createdat?: SortOrder
     updatedat?: SortOrder
     _count?: Room_categoryCountOrderByAggregateInput
@@ -4947,6 +4904,7 @@ export namespace Prisma {
     hotel_id?: IntWithAggregatesFilter<"Room_category"> | number
     room_type?: EnumroomtypeWithAggregatesFilter<"Room_category"> | $Enums.roomtype
     price?: IntWithAggregatesFilter<"Room_category"> | number
+    totalrooms?: IntWithAggregatesFilter<"Room_category"> | number
     createdat?: DateTimeWithAggregatesFilter<"Room_category"> | Date | string
     updatedat?: DateTimeWithAggregatesFilter<"Room_category"> | Date | string
   }
@@ -4956,49 +4914,43 @@ export namespace Prisma {
     OR?: RoomWhereInput[]
     NOT?: RoomWhereInput | RoomWhereInput[]
     id?: IntFilter<"Room"> | number
-    hotel_id?: IntFilter<"Room"> | number
     DOA?: DateTimeFilter<"Room"> | Date | string
     room_number?: IntFilter<"Room"> | number
     room_category_id?: IntFilter<"Room"> | number
     booking_id?: IntNullableFilter<"Room"> | number | null
     createdat?: DateTimeFilter<"Room"> | Date | string
     updatedat?: DateTimeFilter<"Room"> | Date | string
-    hotel?: XOR<HotelScalarRelationFilter, HotelWhereInput>
     room_category?: XOR<Room_categoryScalarRelationFilter, Room_categoryWhereInput>
   }
 
   export type RoomOrderByWithRelationInput = {
     id?: SortOrder
-    hotel_id?: SortOrder
     DOA?: SortOrder
     room_number?: SortOrder
     room_category_id?: SortOrder
     booking_id?: SortOrderInput | SortOrder
     createdat?: SortOrder
     updatedat?: SortOrder
-    hotel?: HotelOrderByWithRelationInput
     room_category?: Room_categoryOrderByWithRelationInput
   }
 
   export type RoomWhereUniqueInput = Prisma.AtLeast<{
     id?: number
+    room_category_id_room_number_DOA?: RoomRoom_category_idRoom_numberDOACompoundUniqueInput
     AND?: RoomWhereInput | RoomWhereInput[]
     OR?: RoomWhereInput[]
     NOT?: RoomWhereInput | RoomWhereInput[]
-    hotel_id?: IntFilter<"Room"> | number
     DOA?: DateTimeFilter<"Room"> | Date | string
     room_number?: IntFilter<"Room"> | number
     room_category_id?: IntFilter<"Room"> | number
     booking_id?: IntNullableFilter<"Room"> | number | null
     createdat?: DateTimeFilter<"Room"> | Date | string
     updatedat?: DateTimeFilter<"Room"> | Date | string
-    hotel?: XOR<HotelScalarRelationFilter, HotelWhereInput>
     room_category?: XOR<Room_categoryScalarRelationFilter, Room_categoryWhereInput>
-  }, "id">
+  }, "id" | "room_category_id_room_number_DOA">
 
   export type RoomOrderByWithAggregationInput = {
     id?: SortOrder
-    hotel_id?: SortOrder
     DOA?: SortOrder
     room_number?: SortOrder
     room_category_id?: SortOrder
@@ -5017,7 +4969,6 @@ export namespace Prisma {
     OR?: RoomScalarWhereWithAggregatesInput[]
     NOT?: RoomScalarWhereWithAggregatesInput | RoomScalarWhereWithAggregatesInput[]
     id?: IntWithAggregatesFilter<"Room"> | number
-    hotel_id?: IntWithAggregatesFilter<"Room"> | number
     DOA?: DateTimeWithAggregatesFilter<"Room"> | Date | string
     room_number?: IntWithAggregatesFilter<"Room"> | number
     room_category_id?: IntWithAggregatesFilter<"Room"> | number
@@ -5032,10 +4983,9 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     address: string
-    rating: number
-    ratingCount: number
+    rating?: number
+    ratingCount?: number
     room_categories?: Room_categoryCreateNestedManyWithoutHotelInput
-    rooms?: RoomCreateNestedManyWithoutHotelInput
   }
 
   export type HotelUncheckedCreateInput = {
@@ -5045,10 +4995,9 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     address: string
-    rating: number
-    ratingCount: number
+    rating?: number
+    ratingCount?: number
     room_categories?: Room_categoryUncheckedCreateNestedManyWithoutHotelInput
-    rooms?: RoomUncheckedCreateNestedManyWithoutHotelInput
   }
 
   export type HotelUpdateInput = {
@@ -5060,7 +5009,6 @@ export namespace Prisma {
     rating?: FloatFieldUpdateOperationsInput | number
     ratingCount?: IntFieldUpdateOperationsInput | number
     room_categories?: Room_categoryUpdateManyWithoutHotelNestedInput
-    rooms?: RoomUpdateManyWithoutHotelNestedInput
   }
 
   export type HotelUncheckedUpdateInput = {
@@ -5073,7 +5021,6 @@ export namespace Prisma {
     rating?: FloatFieldUpdateOperationsInput | number
     ratingCount?: IntFieldUpdateOperationsInput | number
     room_categories?: Room_categoryUncheckedUpdateManyWithoutHotelNestedInput
-    rooms?: RoomUncheckedUpdateManyWithoutHotelNestedInput
   }
 
   export type HotelCreateManyInput = {
@@ -5083,8 +5030,8 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     address: string
-    rating: number
-    ratingCount: number
+    rating?: number
+    ratingCount?: number
   }
 
   export type HotelUpdateManyMutationInput = {
@@ -5111,6 +5058,7 @@ export namespace Prisma {
   export type Room_categoryCreateInput = {
     room_type: $Enums.roomtype
     price: number
+    totalrooms: number
     createdat?: Date | string
     updatedat?: Date | string
     hotel: HotelCreateNestedOneWithoutRoom_categoriesInput
@@ -5122,6 +5070,7 @@ export namespace Prisma {
     hotel_id: number
     room_type: $Enums.roomtype
     price: number
+    totalrooms: number
     createdat?: Date | string
     updatedat?: Date | string
     rooms?: RoomUncheckedCreateNestedManyWithoutRoom_categoryInput
@@ -5130,6 +5079,7 @@ export namespace Prisma {
   export type Room_categoryUpdateInput = {
     room_type?: EnumroomtypeFieldUpdateOperationsInput | $Enums.roomtype
     price?: IntFieldUpdateOperationsInput | number
+    totalrooms?: IntFieldUpdateOperationsInput | number
     createdat?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedat?: DateTimeFieldUpdateOperationsInput | Date | string
     hotel?: HotelUpdateOneRequiredWithoutRoom_categoriesNestedInput
@@ -5141,6 +5091,7 @@ export namespace Prisma {
     hotel_id?: IntFieldUpdateOperationsInput | number
     room_type?: EnumroomtypeFieldUpdateOperationsInput | $Enums.roomtype
     price?: IntFieldUpdateOperationsInput | number
+    totalrooms?: IntFieldUpdateOperationsInput | number
     createdat?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedat?: DateTimeFieldUpdateOperationsInput | Date | string
     rooms?: RoomUncheckedUpdateManyWithoutRoom_categoryNestedInput
@@ -5151,6 +5102,7 @@ export namespace Prisma {
     hotel_id: number
     room_type: $Enums.roomtype
     price: number
+    totalrooms: number
     createdat?: Date | string
     updatedat?: Date | string
   }
@@ -5158,6 +5110,7 @@ export namespace Prisma {
   export type Room_categoryUpdateManyMutationInput = {
     room_type?: EnumroomtypeFieldUpdateOperationsInput | $Enums.roomtype
     price?: IntFieldUpdateOperationsInput | number
+    totalrooms?: IntFieldUpdateOperationsInput | number
     createdat?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedat?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -5167,6 +5120,7 @@ export namespace Prisma {
     hotel_id?: IntFieldUpdateOperationsInput | number
     room_type?: EnumroomtypeFieldUpdateOperationsInput | $Enums.roomtype
     price?: IntFieldUpdateOperationsInput | number
+    totalrooms?: IntFieldUpdateOperationsInput | number
     createdat?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedat?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -5177,13 +5131,11 @@ export namespace Prisma {
     booking_id?: number | null
     createdat?: Date | string
     updatedat?: Date | string
-    hotel: HotelCreateNestedOneWithoutRoomsInput
     room_category: Room_categoryCreateNestedOneWithoutRoomsInput
   }
 
   export type RoomUncheckedCreateInput = {
     id?: number
-    hotel_id: number
     DOA: Date | string
     room_number: number
     room_category_id: number
@@ -5198,13 +5150,11 @@ export namespace Prisma {
     booking_id?: NullableIntFieldUpdateOperationsInput | number | null
     createdat?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedat?: DateTimeFieldUpdateOperationsInput | Date | string
-    hotel?: HotelUpdateOneRequiredWithoutRoomsNestedInput
     room_category?: Room_categoryUpdateOneRequiredWithoutRoomsNestedInput
   }
 
   export type RoomUncheckedUpdateInput = {
     id?: IntFieldUpdateOperationsInput | number
-    hotel_id?: IntFieldUpdateOperationsInput | number
     DOA?: DateTimeFieldUpdateOperationsInput | Date | string
     room_number?: IntFieldUpdateOperationsInput | number
     room_category_id?: IntFieldUpdateOperationsInput | number
@@ -5215,7 +5165,6 @@ export namespace Prisma {
 
   export type RoomCreateManyInput = {
     id?: number
-    hotel_id: number
     DOA: Date | string
     room_number: number
     room_category_id: number
@@ -5234,7 +5183,6 @@ export namespace Prisma {
 
   export type RoomUncheckedUpdateManyInput = {
     id?: IntFieldUpdateOperationsInput | number
-    hotel_id?: IntFieldUpdateOperationsInput | number
     DOA?: DateTimeFieldUpdateOperationsInput | Date | string
     room_number?: IntFieldUpdateOperationsInput | number
     room_category_id?: IntFieldUpdateOperationsInput | number
@@ -5297,17 +5245,7 @@ export namespace Prisma {
     none?: Room_categoryWhereInput
   }
 
-  export type RoomListRelationFilter = {
-    every?: RoomWhereInput
-    some?: RoomWhereInput
-    none?: RoomWhereInput
-  }
-
   export type Room_categoryOrderByRelationAggregateInput = {
-    _count?: SortOrder
-  }
-
-  export type RoomOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -5432,11 +5370,27 @@ export namespace Prisma {
     isNot?: HotelWhereInput
   }
 
+  export type RoomListRelationFilter = {
+    every?: RoomWhereInput
+    some?: RoomWhereInput
+    none?: RoomWhereInput
+  }
+
+  export type RoomOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type Room_categoryHotel_idRoom_typeCompoundUniqueInput = {
+    hotel_id: number
+    room_type: $Enums.roomtype
+  }
+
   export type Room_categoryCountOrderByAggregateInput = {
     id?: SortOrder
     hotel_id?: SortOrder
     room_type?: SortOrder
     price?: SortOrder
+    totalrooms?: SortOrder
     createdat?: SortOrder
     updatedat?: SortOrder
   }
@@ -5445,6 +5399,7 @@ export namespace Prisma {
     id?: SortOrder
     hotel_id?: SortOrder
     price?: SortOrder
+    totalrooms?: SortOrder
   }
 
   export type Room_categoryMaxOrderByAggregateInput = {
@@ -5452,6 +5407,7 @@ export namespace Prisma {
     hotel_id?: SortOrder
     room_type?: SortOrder
     price?: SortOrder
+    totalrooms?: SortOrder
     createdat?: SortOrder
     updatedat?: SortOrder
   }
@@ -5461,6 +5417,7 @@ export namespace Prisma {
     hotel_id?: SortOrder
     room_type?: SortOrder
     price?: SortOrder
+    totalrooms?: SortOrder
     createdat?: SortOrder
     updatedat?: SortOrder
   }
@@ -5469,6 +5426,7 @@ export namespace Prisma {
     id?: SortOrder
     hotel_id?: SortOrder
     price?: SortOrder
+    totalrooms?: SortOrder
   }
 
   export type EnumroomtypeWithAggregatesFilter<$PrismaModel = never> = {
@@ -5502,9 +5460,14 @@ export namespace Prisma {
     nulls?: NullsOrder
   }
 
+  export type RoomRoom_category_idRoom_numberDOACompoundUniqueInput = {
+    room_category_id: number
+    room_number: number
+    DOA: Date | string
+  }
+
   export type RoomCountOrderByAggregateInput = {
     id?: SortOrder
-    hotel_id?: SortOrder
     DOA?: SortOrder
     room_number?: SortOrder
     room_category_id?: SortOrder
@@ -5515,7 +5478,6 @@ export namespace Prisma {
 
   export type RoomAvgOrderByAggregateInput = {
     id?: SortOrder
-    hotel_id?: SortOrder
     room_number?: SortOrder
     room_category_id?: SortOrder
     booking_id?: SortOrder
@@ -5523,7 +5485,6 @@ export namespace Prisma {
 
   export type RoomMaxOrderByAggregateInput = {
     id?: SortOrder
-    hotel_id?: SortOrder
     DOA?: SortOrder
     room_number?: SortOrder
     room_category_id?: SortOrder
@@ -5534,7 +5495,6 @@ export namespace Prisma {
 
   export type RoomMinOrderByAggregateInput = {
     id?: SortOrder
-    hotel_id?: SortOrder
     DOA?: SortOrder
     room_number?: SortOrder
     room_category_id?: SortOrder
@@ -5545,7 +5505,6 @@ export namespace Prisma {
 
   export type RoomSumOrderByAggregateInput = {
     id?: SortOrder
-    hotel_id?: SortOrder
     room_number?: SortOrder
     room_category_id?: SortOrder
     booking_id?: SortOrder
@@ -5574,25 +5533,11 @@ export namespace Prisma {
     connect?: Room_categoryWhereUniqueInput | Room_categoryWhereUniqueInput[]
   }
 
-  export type RoomCreateNestedManyWithoutHotelInput = {
-    create?: XOR<RoomCreateWithoutHotelInput, RoomUncheckedCreateWithoutHotelInput> | RoomCreateWithoutHotelInput[] | RoomUncheckedCreateWithoutHotelInput[]
-    connectOrCreate?: RoomCreateOrConnectWithoutHotelInput | RoomCreateOrConnectWithoutHotelInput[]
-    createMany?: RoomCreateManyHotelInputEnvelope
-    connect?: RoomWhereUniqueInput | RoomWhereUniqueInput[]
-  }
-
   export type Room_categoryUncheckedCreateNestedManyWithoutHotelInput = {
     create?: XOR<Room_categoryCreateWithoutHotelInput, Room_categoryUncheckedCreateWithoutHotelInput> | Room_categoryCreateWithoutHotelInput[] | Room_categoryUncheckedCreateWithoutHotelInput[]
     connectOrCreate?: Room_categoryCreateOrConnectWithoutHotelInput | Room_categoryCreateOrConnectWithoutHotelInput[]
     createMany?: Room_categoryCreateManyHotelInputEnvelope
     connect?: Room_categoryWhereUniqueInput | Room_categoryWhereUniqueInput[]
-  }
-
-  export type RoomUncheckedCreateNestedManyWithoutHotelInput = {
-    create?: XOR<RoomCreateWithoutHotelInput, RoomUncheckedCreateWithoutHotelInput> | RoomCreateWithoutHotelInput[] | RoomUncheckedCreateWithoutHotelInput[]
-    connectOrCreate?: RoomCreateOrConnectWithoutHotelInput | RoomCreateOrConnectWithoutHotelInput[]
-    createMany?: RoomCreateManyHotelInputEnvelope
-    connect?: RoomWhereUniqueInput | RoomWhereUniqueInput[]
   }
 
   export type StringFieldUpdateOperationsInput = {
@@ -5633,20 +5578,6 @@ export namespace Prisma {
     deleteMany?: Room_categoryScalarWhereInput | Room_categoryScalarWhereInput[]
   }
 
-  export type RoomUpdateManyWithoutHotelNestedInput = {
-    create?: XOR<RoomCreateWithoutHotelInput, RoomUncheckedCreateWithoutHotelInput> | RoomCreateWithoutHotelInput[] | RoomUncheckedCreateWithoutHotelInput[]
-    connectOrCreate?: RoomCreateOrConnectWithoutHotelInput | RoomCreateOrConnectWithoutHotelInput[]
-    upsert?: RoomUpsertWithWhereUniqueWithoutHotelInput | RoomUpsertWithWhereUniqueWithoutHotelInput[]
-    createMany?: RoomCreateManyHotelInputEnvelope
-    set?: RoomWhereUniqueInput | RoomWhereUniqueInput[]
-    disconnect?: RoomWhereUniqueInput | RoomWhereUniqueInput[]
-    delete?: RoomWhereUniqueInput | RoomWhereUniqueInput[]
-    connect?: RoomWhereUniqueInput | RoomWhereUniqueInput[]
-    update?: RoomUpdateWithWhereUniqueWithoutHotelInput | RoomUpdateWithWhereUniqueWithoutHotelInput[]
-    updateMany?: RoomUpdateManyWithWhereWithoutHotelInput | RoomUpdateManyWithWhereWithoutHotelInput[]
-    deleteMany?: RoomScalarWhereInput | RoomScalarWhereInput[]
-  }
-
   export type Room_categoryUncheckedUpdateManyWithoutHotelNestedInput = {
     create?: XOR<Room_categoryCreateWithoutHotelInput, Room_categoryUncheckedCreateWithoutHotelInput> | Room_categoryCreateWithoutHotelInput[] | Room_categoryUncheckedCreateWithoutHotelInput[]
     connectOrCreate?: Room_categoryCreateOrConnectWithoutHotelInput | Room_categoryCreateOrConnectWithoutHotelInput[]
@@ -5659,20 +5590,6 @@ export namespace Prisma {
     update?: Room_categoryUpdateWithWhereUniqueWithoutHotelInput | Room_categoryUpdateWithWhereUniqueWithoutHotelInput[]
     updateMany?: Room_categoryUpdateManyWithWhereWithoutHotelInput | Room_categoryUpdateManyWithWhereWithoutHotelInput[]
     deleteMany?: Room_categoryScalarWhereInput | Room_categoryScalarWhereInput[]
-  }
-
-  export type RoomUncheckedUpdateManyWithoutHotelNestedInput = {
-    create?: XOR<RoomCreateWithoutHotelInput, RoomUncheckedCreateWithoutHotelInput> | RoomCreateWithoutHotelInput[] | RoomUncheckedCreateWithoutHotelInput[]
-    connectOrCreate?: RoomCreateOrConnectWithoutHotelInput | RoomCreateOrConnectWithoutHotelInput[]
-    upsert?: RoomUpsertWithWhereUniqueWithoutHotelInput | RoomUpsertWithWhereUniqueWithoutHotelInput[]
-    createMany?: RoomCreateManyHotelInputEnvelope
-    set?: RoomWhereUniqueInput | RoomWhereUniqueInput[]
-    disconnect?: RoomWhereUniqueInput | RoomWhereUniqueInput[]
-    delete?: RoomWhereUniqueInput | RoomWhereUniqueInput[]
-    connect?: RoomWhereUniqueInput | RoomWhereUniqueInput[]
-    update?: RoomUpdateWithWhereUniqueWithoutHotelInput | RoomUpdateWithWhereUniqueWithoutHotelInput[]
-    updateMany?: RoomUpdateManyWithWhereWithoutHotelInput | RoomUpdateManyWithWhereWithoutHotelInput[]
-    deleteMany?: RoomScalarWhereInput | RoomScalarWhereInput[]
   }
 
   export type HotelCreateNestedOneWithoutRoom_categoriesInput = {
@@ -5735,12 +5652,6 @@ export namespace Prisma {
     deleteMany?: RoomScalarWhereInput | RoomScalarWhereInput[]
   }
 
-  export type HotelCreateNestedOneWithoutRoomsInput = {
-    create?: XOR<HotelCreateWithoutRoomsInput, HotelUncheckedCreateWithoutRoomsInput>
-    connectOrCreate?: HotelCreateOrConnectWithoutRoomsInput
-    connect?: HotelWhereUniqueInput
-  }
-
   export type Room_categoryCreateNestedOneWithoutRoomsInput = {
     create?: XOR<Room_categoryCreateWithoutRoomsInput, Room_categoryUncheckedCreateWithoutRoomsInput>
     connectOrCreate?: Room_categoryCreateOrConnectWithoutRoomsInput
@@ -5753,14 +5664,6 @@ export namespace Prisma {
     decrement?: number
     multiply?: number
     divide?: number
-  }
-
-  export type HotelUpdateOneRequiredWithoutRoomsNestedInput = {
-    create?: XOR<HotelCreateWithoutRoomsInput, HotelUncheckedCreateWithoutRoomsInput>
-    connectOrCreate?: HotelCreateOrConnectWithoutRoomsInput
-    upsert?: HotelUpsertWithoutRoomsInput
-    connect?: HotelWhereUniqueInput
-    update?: XOR<XOR<HotelUpdateToOneWithWhereWithoutRoomsInput, HotelUpdateWithoutRoomsInput>, HotelUncheckedUpdateWithoutRoomsInput>
   }
 
   export type Room_categoryUpdateOneRequiredWithoutRoomsNestedInput = {
@@ -5939,6 +5842,7 @@ export namespace Prisma {
   export type Room_categoryCreateWithoutHotelInput = {
     room_type: $Enums.roomtype
     price: number
+    totalrooms: number
     createdat?: Date | string
     updatedat?: Date | string
     rooms?: RoomCreateNestedManyWithoutRoom_categoryInput
@@ -5948,6 +5852,7 @@ export namespace Prisma {
     id?: number
     room_type: $Enums.roomtype
     price: number
+    totalrooms: number
     createdat?: Date | string
     updatedat?: Date | string
     rooms?: RoomUncheckedCreateNestedManyWithoutRoom_categoryInput
@@ -5960,35 +5865,6 @@ export namespace Prisma {
 
   export type Room_categoryCreateManyHotelInputEnvelope = {
     data: Room_categoryCreateManyHotelInput | Room_categoryCreateManyHotelInput[]
-    skipDuplicates?: boolean
-  }
-
-  export type RoomCreateWithoutHotelInput = {
-    DOA: Date | string
-    room_number: number
-    booking_id?: number | null
-    createdat?: Date | string
-    updatedat?: Date | string
-    room_category: Room_categoryCreateNestedOneWithoutRoomsInput
-  }
-
-  export type RoomUncheckedCreateWithoutHotelInput = {
-    id?: number
-    DOA: Date | string
-    room_number: number
-    room_category_id: number
-    booking_id?: number | null
-    createdat?: Date | string
-    updatedat?: Date | string
-  }
-
-  export type RoomCreateOrConnectWithoutHotelInput = {
-    where: RoomWhereUniqueInput
-    create: XOR<RoomCreateWithoutHotelInput, RoomUncheckedCreateWithoutHotelInput>
-  }
-
-  export type RoomCreateManyHotelInputEnvelope = {
-    data: RoomCreateManyHotelInput | RoomCreateManyHotelInput[]
     skipDuplicates?: boolean
   }
 
@@ -6016,38 +5892,9 @@ export namespace Prisma {
     hotel_id?: IntFilter<"Room_category"> | number
     room_type?: EnumroomtypeFilter<"Room_category"> | $Enums.roomtype
     price?: IntFilter<"Room_category"> | number
+    totalrooms?: IntFilter<"Room_category"> | number
     createdat?: DateTimeFilter<"Room_category"> | Date | string
     updatedat?: DateTimeFilter<"Room_category"> | Date | string
-  }
-
-  export type RoomUpsertWithWhereUniqueWithoutHotelInput = {
-    where: RoomWhereUniqueInput
-    update: XOR<RoomUpdateWithoutHotelInput, RoomUncheckedUpdateWithoutHotelInput>
-    create: XOR<RoomCreateWithoutHotelInput, RoomUncheckedCreateWithoutHotelInput>
-  }
-
-  export type RoomUpdateWithWhereUniqueWithoutHotelInput = {
-    where: RoomWhereUniqueInput
-    data: XOR<RoomUpdateWithoutHotelInput, RoomUncheckedUpdateWithoutHotelInput>
-  }
-
-  export type RoomUpdateManyWithWhereWithoutHotelInput = {
-    where: RoomScalarWhereInput
-    data: XOR<RoomUpdateManyMutationInput, RoomUncheckedUpdateManyWithoutHotelInput>
-  }
-
-  export type RoomScalarWhereInput = {
-    AND?: RoomScalarWhereInput | RoomScalarWhereInput[]
-    OR?: RoomScalarWhereInput[]
-    NOT?: RoomScalarWhereInput | RoomScalarWhereInput[]
-    id?: IntFilter<"Room"> | number
-    hotel_id?: IntFilter<"Room"> | number
-    DOA?: DateTimeFilter<"Room"> | Date | string
-    room_number?: IntFilter<"Room"> | number
-    room_category_id?: IntFilter<"Room"> | number
-    booking_id?: IntNullableFilter<"Room"> | number | null
-    createdat?: DateTimeFilter<"Room"> | Date | string
-    updatedat?: DateTimeFilter<"Room"> | Date | string
   }
 
   export type HotelCreateWithoutRoom_categoriesInput = {
@@ -6056,9 +5903,8 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     address: string
-    rating: number
-    ratingCount: number
-    rooms?: RoomCreateNestedManyWithoutHotelInput
+    rating?: number
+    ratingCount?: number
   }
 
   export type HotelUncheckedCreateWithoutRoom_categoriesInput = {
@@ -6068,9 +5914,8 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     address: string
-    rating: number
-    ratingCount: number
-    rooms?: RoomUncheckedCreateNestedManyWithoutHotelInput
+    rating?: number
+    ratingCount?: number
   }
 
   export type HotelCreateOrConnectWithoutRoom_categoriesInput = {
@@ -6084,12 +5929,10 @@ export namespace Prisma {
     booking_id?: number | null
     createdat?: Date | string
     updatedat?: Date | string
-    hotel: HotelCreateNestedOneWithoutRoomsInput
   }
 
   export type RoomUncheckedCreateWithoutRoom_categoryInput = {
     id?: number
-    hotel_id: number
     DOA: Date | string
     room_number: number
     booking_id?: number | null
@@ -6126,7 +5969,6 @@ export namespace Prisma {
     address?: StringFieldUpdateOperationsInput | string
     rating?: FloatFieldUpdateOperationsInput | number
     ratingCount?: IntFieldUpdateOperationsInput | number
-    rooms?: RoomUpdateManyWithoutHotelNestedInput
   }
 
   export type HotelUncheckedUpdateWithoutRoom_categoriesInput = {
@@ -6138,7 +5980,6 @@ export namespace Prisma {
     address?: StringFieldUpdateOperationsInput | string
     rating?: FloatFieldUpdateOperationsInput | number
     ratingCount?: IntFieldUpdateOperationsInput | number
-    rooms?: RoomUncheckedUpdateManyWithoutHotelNestedInput
   }
 
   export type RoomUpsertWithWhereUniqueWithoutRoom_categoryInput = {
@@ -6157,37 +5998,23 @@ export namespace Prisma {
     data: XOR<RoomUpdateManyMutationInput, RoomUncheckedUpdateManyWithoutRoom_categoryInput>
   }
 
-  export type HotelCreateWithoutRoomsInput = {
-    name: string
-    description: string
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    address: string
-    rating: number
-    ratingCount: number
-    room_categories?: Room_categoryCreateNestedManyWithoutHotelInput
-  }
-
-  export type HotelUncheckedCreateWithoutRoomsInput = {
-    id?: number
-    name: string
-    description: string
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    address: string
-    rating: number
-    ratingCount: number
-    room_categories?: Room_categoryUncheckedCreateNestedManyWithoutHotelInput
-  }
-
-  export type HotelCreateOrConnectWithoutRoomsInput = {
-    where: HotelWhereUniqueInput
-    create: XOR<HotelCreateWithoutRoomsInput, HotelUncheckedCreateWithoutRoomsInput>
+  export type RoomScalarWhereInput = {
+    AND?: RoomScalarWhereInput | RoomScalarWhereInput[]
+    OR?: RoomScalarWhereInput[]
+    NOT?: RoomScalarWhereInput | RoomScalarWhereInput[]
+    id?: IntFilter<"Room"> | number
+    DOA?: DateTimeFilter<"Room"> | Date | string
+    room_number?: IntFilter<"Room"> | number
+    room_category_id?: IntFilter<"Room"> | number
+    booking_id?: IntNullableFilter<"Room"> | number | null
+    createdat?: DateTimeFilter<"Room"> | Date | string
+    updatedat?: DateTimeFilter<"Room"> | Date | string
   }
 
   export type Room_categoryCreateWithoutRoomsInput = {
     room_type: $Enums.roomtype
     price: number
+    totalrooms: number
     createdat?: Date | string
     updatedat?: Date | string
     hotel: HotelCreateNestedOneWithoutRoom_categoriesInput
@@ -6198,6 +6025,7 @@ export namespace Prisma {
     hotel_id: number
     room_type: $Enums.roomtype
     price: number
+    totalrooms: number
     createdat?: Date | string
     updatedat?: Date | string
   }
@@ -6205,40 +6033,6 @@ export namespace Prisma {
   export type Room_categoryCreateOrConnectWithoutRoomsInput = {
     where: Room_categoryWhereUniqueInput
     create: XOR<Room_categoryCreateWithoutRoomsInput, Room_categoryUncheckedCreateWithoutRoomsInput>
-  }
-
-  export type HotelUpsertWithoutRoomsInput = {
-    update: XOR<HotelUpdateWithoutRoomsInput, HotelUncheckedUpdateWithoutRoomsInput>
-    create: XOR<HotelCreateWithoutRoomsInput, HotelUncheckedCreateWithoutRoomsInput>
-    where?: HotelWhereInput
-  }
-
-  export type HotelUpdateToOneWithWhereWithoutRoomsInput = {
-    where?: HotelWhereInput
-    data: XOR<HotelUpdateWithoutRoomsInput, HotelUncheckedUpdateWithoutRoomsInput>
-  }
-
-  export type HotelUpdateWithoutRoomsInput = {
-    name?: StringFieldUpdateOperationsInput | string
-    description?: StringFieldUpdateOperationsInput | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    address?: StringFieldUpdateOperationsInput | string
-    rating?: FloatFieldUpdateOperationsInput | number
-    ratingCount?: IntFieldUpdateOperationsInput | number
-    room_categories?: Room_categoryUpdateManyWithoutHotelNestedInput
-  }
-
-  export type HotelUncheckedUpdateWithoutRoomsInput = {
-    id?: IntFieldUpdateOperationsInput | number
-    name?: StringFieldUpdateOperationsInput | string
-    description?: StringFieldUpdateOperationsInput | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    address?: StringFieldUpdateOperationsInput | string
-    rating?: FloatFieldUpdateOperationsInput | number
-    ratingCount?: IntFieldUpdateOperationsInput | number
-    room_categories?: Room_categoryUncheckedUpdateManyWithoutHotelNestedInput
   }
 
   export type Room_categoryUpsertWithoutRoomsInput = {
@@ -6255,6 +6049,7 @@ export namespace Prisma {
   export type Room_categoryUpdateWithoutRoomsInput = {
     room_type?: EnumroomtypeFieldUpdateOperationsInput | $Enums.roomtype
     price?: IntFieldUpdateOperationsInput | number
+    totalrooms?: IntFieldUpdateOperationsInput | number
     createdat?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedat?: DateTimeFieldUpdateOperationsInput | Date | string
     hotel?: HotelUpdateOneRequiredWithoutRoom_categoriesNestedInput
@@ -6265,6 +6060,7 @@ export namespace Prisma {
     hotel_id?: IntFieldUpdateOperationsInput | number
     room_type?: EnumroomtypeFieldUpdateOperationsInput | $Enums.roomtype
     price?: IntFieldUpdateOperationsInput | number
+    totalrooms?: IntFieldUpdateOperationsInput | number
     createdat?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedat?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -6273,16 +6069,7 @@ export namespace Prisma {
     id?: number
     room_type: $Enums.roomtype
     price: number
-    createdat?: Date | string
-    updatedat?: Date | string
-  }
-
-  export type RoomCreateManyHotelInput = {
-    id?: number
-    DOA: Date | string
-    room_number: number
-    room_category_id: number
-    booking_id?: number | null
+    totalrooms: number
     createdat?: Date | string
     updatedat?: Date | string
   }
@@ -6290,6 +6077,7 @@ export namespace Prisma {
   export type Room_categoryUpdateWithoutHotelInput = {
     room_type?: EnumroomtypeFieldUpdateOperationsInput | $Enums.roomtype
     price?: IntFieldUpdateOperationsInput | number
+    totalrooms?: IntFieldUpdateOperationsInput | number
     createdat?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedat?: DateTimeFieldUpdateOperationsInput | Date | string
     rooms?: RoomUpdateManyWithoutRoom_categoryNestedInput
@@ -6299,6 +6087,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     room_type?: EnumroomtypeFieldUpdateOperationsInput | $Enums.roomtype
     price?: IntFieldUpdateOperationsInput | number
+    totalrooms?: IntFieldUpdateOperationsInput | number
     createdat?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedat?: DateTimeFieldUpdateOperationsInput | Date | string
     rooms?: RoomUncheckedUpdateManyWithoutRoom_categoryNestedInput
@@ -6308,42 +6097,13 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     room_type?: EnumroomtypeFieldUpdateOperationsInput | $Enums.roomtype
     price?: IntFieldUpdateOperationsInput | number
-    createdat?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedat?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type RoomUpdateWithoutHotelInput = {
-    DOA?: DateTimeFieldUpdateOperationsInput | Date | string
-    room_number?: IntFieldUpdateOperationsInput | number
-    booking_id?: NullableIntFieldUpdateOperationsInput | number | null
-    createdat?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedat?: DateTimeFieldUpdateOperationsInput | Date | string
-    room_category?: Room_categoryUpdateOneRequiredWithoutRoomsNestedInput
-  }
-
-  export type RoomUncheckedUpdateWithoutHotelInput = {
-    id?: IntFieldUpdateOperationsInput | number
-    DOA?: DateTimeFieldUpdateOperationsInput | Date | string
-    room_number?: IntFieldUpdateOperationsInput | number
-    room_category_id?: IntFieldUpdateOperationsInput | number
-    booking_id?: NullableIntFieldUpdateOperationsInput | number | null
-    createdat?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedat?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type RoomUncheckedUpdateManyWithoutHotelInput = {
-    id?: IntFieldUpdateOperationsInput | number
-    DOA?: DateTimeFieldUpdateOperationsInput | Date | string
-    room_number?: IntFieldUpdateOperationsInput | number
-    room_category_id?: IntFieldUpdateOperationsInput | number
-    booking_id?: NullableIntFieldUpdateOperationsInput | number | null
+    totalrooms?: IntFieldUpdateOperationsInput | number
     createdat?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedat?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type RoomCreateManyRoom_categoryInput = {
     id?: number
-    hotel_id: number
     DOA: Date | string
     room_number: number
     booking_id?: number | null
@@ -6357,12 +6117,10 @@ export namespace Prisma {
     booking_id?: NullableIntFieldUpdateOperationsInput | number | null
     createdat?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedat?: DateTimeFieldUpdateOperationsInput | Date | string
-    hotel?: HotelUpdateOneRequiredWithoutRoomsNestedInput
   }
 
   export type RoomUncheckedUpdateWithoutRoom_categoryInput = {
     id?: IntFieldUpdateOperationsInput | number
-    hotel_id?: IntFieldUpdateOperationsInput | number
     DOA?: DateTimeFieldUpdateOperationsInput | Date | string
     room_number?: IntFieldUpdateOperationsInput | number
     booking_id?: NullableIntFieldUpdateOperationsInput | number | null
@@ -6372,7 +6130,6 @@ export namespace Prisma {
 
   export type RoomUncheckedUpdateManyWithoutRoom_categoryInput = {
     id?: IntFieldUpdateOperationsInput | number
-    hotel_id?: IntFieldUpdateOperationsInput | number
     DOA?: DateTimeFieldUpdateOperationsInput | Date | string
     room_number?: IntFieldUpdateOperationsInput | number
     booking_id?: NullableIntFieldUpdateOperationsInput | number | null
