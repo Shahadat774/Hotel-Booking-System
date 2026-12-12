@@ -13,7 +13,15 @@ const HotelCategory = z.object({
   totalrooms: z.int().positive()
 });
 
+const Hotelrating=z.object({
+    id:z.int(),
+    rating: z.int().positive().max(5).min(0)
+})
 
+const Hotelrationnumber=z.object({
+    id:z.int(),
+    ratingnumber: z.int().positive()
+})
 
 export const HotelInputValidation=async(req:Request,res:Response,next:NextFunction)=>{
     try{
@@ -31,6 +39,32 @@ export const HotelInputValidation=async(req:Request,res:Response,next:NextFuncti
 export const HotelCatInputValidation=async(req:Request,res:Response,next:NextFunction)=>{
     try{
     const result = await HotelCategory.parseAsync(req.body);
+    if(result){
+        next()
+    }
+    else{res.send("something bad input")}
+    }
+    catch(e){
+     res.send(e)
+    }
+}
+
+export const HotelRatingValidation=async(req:Request,res:Response,next:NextFunction)=>{
+    try{
+    const result = await Hotelrating.parseAsync(req.body);
+    if(result){
+        next()
+    }
+    else{res.send("something bad input")}
+    }
+    catch(e){
+     res.send(e)
+    }
+}
+
+export const HotelRatingnumberValidation=async(req:Request,res:Response,next:NextFunction)=>{
+    try{
+    const result = await Hotelrationnumber.parseAsync(req.body);
     if(result){
         next()
     }

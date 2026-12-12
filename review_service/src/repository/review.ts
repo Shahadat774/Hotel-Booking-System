@@ -11,9 +11,11 @@ return response;
  }
 }
 
-export async function GetNumberOfReview(){
+export async function GetNumberOfReview(id:number){
  try{
-const res=await prisma.review.count();
+const res=await prisma.review.count({
+    where: { hotelid: id },
+});
 return res;
  }
  catch(e){
@@ -21,9 +23,10 @@ return res;
  }
 }
 
-export async function GetARVReview(){
+export async function GetARVReview(id:number){
  try{
 const res=await prisma.review.aggregate({
+    where: { hotelid: id },
     _avg:{
      rating:true
     },

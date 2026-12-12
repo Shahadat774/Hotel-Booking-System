@@ -11,7 +11,8 @@ export const ReviewValidation=async(req:Request,res:Response,next:NextFunction)=
  try{
     const result=await review.parseAsync(req.body);
     if(result){next();}
-    res.json("Invalid input") 
+    else{
+    res.json("Invalid input") }
  }
  catch(e){
   res.send(e);
