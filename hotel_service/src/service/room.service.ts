@@ -1,4 +1,4 @@
-import { create_room, get_hotel_rooms, gettotal_room_category } from "../repository/hotel.js";
+import { create_room, get_hotel_rooms, gettotal_room_category, update_room_bookingid } from "../repository/hotel.js";
 
 export const createRoomsForNextDays = async () => {
   
@@ -46,6 +46,16 @@ export const Findrooms=async(id:number,type:any,doa:Date)=>{
      else{
        return ("Invalid Date" );
      }
+   }
+  catch(e){
+    return e;
+  }
+}
+
+export const UpdateRoomBookingId=async(id:number,bookingid:number)=>{
+  try{
+   const result=await update_room_bookingid(id,bookingid) ;
+   return result;
    }
   catch(e){
     return e;

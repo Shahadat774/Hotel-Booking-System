@@ -7,9 +7,26 @@ const RoomInput = z.object({
   DOA:z.coerce.date(),
 });
 
+const RoomBook = z.object({
+  room_id: z.int(),
+  booking_id: z.int()
+});
 export const RoomInputValidation=async(req:Request,res:Response,next:NextFunction)=>{
     try{
     const result = await RoomInput.parseAsync(req.body);
+    if(result){
+        next()
+    }
+    else{res.send("something bad input")}
+    }
+    catch(e){
+     res.send(e)
+    }
+}
+
+export const RoomBookingInputValidation=async(req:Request,res:Response,next:NextFunction)=>{
+    try{
+    const result = await RoomBook.parseAsync(req.body);
     if(result){
         next()
     }

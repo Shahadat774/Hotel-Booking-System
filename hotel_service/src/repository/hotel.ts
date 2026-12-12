@@ -116,3 +116,16 @@ export async function get_hotel_rooms(hotel_id:number,room_type:any,DOA:Date) {
         return e;
     }
 }
+
+export async function update_room_bookingid(id:number,booking_id:number) {
+    try{
+      const result=await prisma.room.update({
+        where:{id},
+        data:{booking_id},
+      });
+      return result;
+    }
+    catch(e){
+        return e;
+    }
+}

@@ -3,8 +3,8 @@ import { prisma } from '../prisma/Client.js';
 import { acquireLock } from '../config/redis.config.js';
 
 export const CreatBooking=async(bookingdata:Prisma.bookingCreateInput)=>{  
-  const hotelid = bookingdata.hotelid as number;
-  const lockKey = `lock:booking:hotel:${hotelid}`;
+  const roomid = bookingdata.roomid as number;
+  const lockKey = `lock:booking:hotel:${roomid}`;
 
   const release = await acquireLock(lockKey, 50000);
   if (!release) {

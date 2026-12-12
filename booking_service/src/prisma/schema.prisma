@@ -9,7 +9,7 @@ generator client {
 model booking {
   id    Int     @id @default(autoincrement())
   userid  Int
-  hotelid Int
+  roomid Int
   createdat DateTime @default(now())
   updatedat DateTime @updatedAt
   bookingAmount Int
