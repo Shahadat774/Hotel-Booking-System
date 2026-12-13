@@ -19,8 +19,12 @@ func SetupRouter(cfg config.Config, userCtrl *controller.UserController) http.Ha
 
 	// Protected Route (wrapped with CheckAuth middleware)
 	mux.HandleFunc("GET /profile", middleware.CheckAuth(cfg.JWTSecret, userCtrl.Profile))
-	orderProxy := utils.NewReverseProxy("https://fakestoreapi.com")
-	mux.HandleFunc("/products/", middleware.CheckAuth(cfg.JWTSecret, orderProxy))
+	HotelProxy := utils.NewReverseProxy("http://localhost:3001")
+	BookingProxy := utils.NewReverseProxy("http://localhost:4000")
+	ReviewProxy := utils.NewReverseProxy("http://localhost:4001")
+	mux.HandleFunc("/hotel/", middleware.CheckAuth(cfg.JWTSecret, HotelProxy))
+	mux.HandleFunc("/book/", middleware.CheckAuth(cfg.JWTSecret, BookingProxy))
+	mux.HandleFunc("/review/", middleware.CheckAuth(cfg.JWTSecret, ReviewProxy))
 	// Wrap all routes with CORS and Logger
 	handler := limiter.Middleware(mux)
 	handler = middleware.CORS(cfg.FrontendURL, handler)

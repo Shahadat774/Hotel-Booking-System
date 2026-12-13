@@ -9,7 +9,7 @@ app.use(express.json());
 
 RoomCreatTask.start();
 
-app.use('/',route);
+app.use('/hotel',route);
 app.listen(PORT, () => {
   console.log(`🚀 Server running on http://localhost:${PORT}`);
 });

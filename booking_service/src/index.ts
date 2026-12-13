@@ -5,7 +5,7 @@ import { emailQueue } from './config/redis.config.js';
 const app = express();
 const port: number = Configserver.PORT;
 app.use(express.json());
-app.use('/',route)
+app.use('/book',route)
 
   const  to= "HR_from booking"
   const subject="apply for job"
